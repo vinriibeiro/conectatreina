@@ -1,0 +1,9 @@
+import { createRoot } from 'react-dom/client'
+import { ProvedorApp } from './estado.jsx'
+import App from './App.jsx'
+import './fonte.css'
+import './estilos.css'
+
+createRoot(document.getElementById('raiz')).render(
+  <ProvedorApp><App /></ProvedorApp>,
+)

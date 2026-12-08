@@ -1,0 +1,78 @@
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
+import { CONTEUDOS, DESTAQUES, PROGRESSO_INICIAL, TRILHAS } from './dados.js'
+import { CHAVES, FILTROS_VAZIOS, aplicarEdicoes, apagar, estadoTrilha, gravar, isoLocal, ler } from './logica.js'
+
+const Ctx = createContext(null)
+export const useApp = () => useContext(Ctx)
+
+const PREFS_PADRAO = { legendas: true, velocidade: 1 }
+
+export function ProvedorApp({ children }) {
+  const [progresso, setProgresso] = useState(() => ({ ...PROGRESSO_INICIAL, ...ler(CHAVES.progresso, {}) }))
+  const [edicoes, setEdicoes] = useState(() => ler(CHAVES.catalogo, { conteudos: {}, novidade: null }))
+  const [prefs, setPrefs] = useState(() => ({ ...PREFS_PADRAO, ...ler(CHAVES.prefs, {}) }))
+  // Estado de navegação: só na memória da sessão.
+  const [biblioteca, setBiblioteca] = useState({ consulta: '', filtros: FILTROS_VAZIOS })
+  const [origem, setOrigem] = useState(null)
+  const [etapaSelecionada, setEtapaSelecionada] = useState({})
+  const [aviso, setAviso] = useState('')
+  const contadorAviso = useRef(0)
+
+  const anunciar = useCallback((msg) => {
+    contadorAviso.current += 1
+    // Alterna um caractere invisível para que leitores de tela repitam mensagens iguais.
+    setAviso(msg + (contadorAviso.current % 2 ? '' : '​'))
+  }, [])
+
+  const atualizarProgresso = (fn) => setProgresso((p) => { const n = fn(p); gravar(CHAVES.progresso, n); return n })
+  const atualizarEdicoes = (fn) => setEdicoes((e) => { const n = fn(e); gravar(CHAVES.catalogo, n); return n })
+
+  const conteudos = useMemo(() => aplicarEdicoes(CONTEUDOS, edicoes), [edicoes])
+  const porId = useMemo(() => Object.fromEntries(conteudos.map((c) => [c.id, c])), [conteudos])
+  const trilhas = useMemo(() => TRILHAS.map((t) => estadoTrilha(t, progresso.concluidas)), [progresso.concluidas])
+  const destaques = useMemo(() => ({ ...DESTAQUES, novidade: edicoes.novidade ?? DESTAQUES.novidade }), [edicoes.novidade])
+
+  const valor = {
+    conteudos, porId, trilhas, destaques, progresso, prefs, edicoes,
+    biblioteca, setBiblioteca, origem, setOrigem, aviso, anunciar,
+    trilhaDoConteudo: (id) => {
+      for (const t of trilhas) {
+        const e = t.etapas.find((x) => x.conteudoId === id || x.complementos?.includes(id))
+        if (e) return { trilha: t, etapa: e }
+      }
+      return null
+    },
+    selecaoDaTrilha: (t) => etapaSelecionada[t.id] ?? (t.atual ?? t.etapas[t.etapas.length - 1]).id,
+    selecionarEtapa: (trilhaId, etapaId) => setEtapaSelecionada((s) => ({ ...s, [trilhaId]: etapaId })),
+    concluirEtapa: (trilhaId, etapaId) => {
+      atualizarProgresso((p) => ({ ...p, concluidas: [...new Set([...p.concluidas, etapaId])] }))
+      const t = TRILHAS.find((x) => x.id === trilhaId)
+      const est = estadoTrilha(t, [...progresso.concluidas, etapaId])
+      anunciar(`Etapa concluída. ${est.feitas} de ${est.total} etapas concluídas.` +
+        (est.atual ? ` Etapa atual: ${est.atual.titulo}.` : ' Trilha concluída.'))
+    },
+    marcarVisto: (id, visto) => atualizarProgresso((p) => ({
+      ...p, vistos: visto ? [...new Set([...p.vistos, id])] : p.vistos.filter((x) => x !== id),
+    })),
+    definirPref: (k, v) => setPrefs((p) => { const n = { ...p, [k]: v }; gravar(CHAVES.prefs, n); return n }),
+    editarConteudo: (id, campos) => atualizarEdicoes((e) => ({
+      ...e, conteudos: { ...e.conteudos, [id]: { ...(e.conteudos[id] ?? {}), ...campos, atualizadoEm: campos.atualizadoEm ?? isoLocal() } },
+    })),
+    desfazerConteudo: (id) => atualizarEdicoes((e) => {
+      const { [id]: _removido, ...resto } = e.conteudos
+      return { ...e, conteudos: resto }
+    }),
+    definirNovidade: (novidade) => atualizarEdicoes((e) => ({ ...e, novidade })),
+    reiniciar: () => {
+      Object.values(CHAVES).forEach(apagar)
+      setProgresso({ ...PROGRESSO_INICIAL })
+      setEdicoes({ conteudos: {}, novidade: null })
+      setPrefs(PREFS_PADRAO)
+      setBiblioteca({ consulta: '', filtros: FILTROS_VAZIOS })
+      setEtapaSelecionada({})
+      setOrigem(null)
+      anunciar('Demonstração reiniciada. As trilhas voltaram para o início.')
+    },
+  }
+  return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
+}

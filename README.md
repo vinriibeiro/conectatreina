@@ -1,0 +1,39 @@
+# ConectaTreina · Biblioteca Digital de Aprendizagem
+
+Protótipo navegável de uma biblioteca digital de aprendizagem para a Central IT.
+
+**[Abrir o protótipo](https://vinriibeiro.github.io/conectatreina/)**
+
+O protótipo abre no navegador, no computador ou no celular, sem instalar nada. Ele começa zerado: nenhuma etapa das trilhas vem concluída.
+
+## O que dá para ver
+
+- **Início** com a trilha em andamento e os tópicos em blocos.
+- **Minhas trilhas**: Ambientação (4 etapas) e Capacitação Continuada (3 etapas). Concluir uma etapa avança o progresso.
+- **Biblioteca** com busca, que ignora acentos, e filtros por categoria, tema, célula, formato e público.
+- **Vídeos e tutoriais** com player, legenda e transcrição.
+- **Quizzes e jogos**, **Provas e avaliações** (prova simulada).
+- **Interação**: dúvidas frequentes, calendário, aniversariantes, avaliação de treinamento e sugestão de tema.
+- **Pausa para Cuidar**: dicas de bem-estar, escolha de humor que não é guardada e dica da semana.
+- **Catálogo e destaques** e **Reiniciar demonstração**, no menu do perfil (canto superior direito).
+
+Nomes, materiais, datas e avaliações são fictícios. O progresso fica salvo só no navegador de quem abre o protótipo.
+
+## Conteúdo do repositório
+
+| Caminho | O que é |
+| --- | --- |
+| `docs/index.html` | O protótipo publicado (arquivo único, funciona também com dois cliques) |
+| `prototipo/` | Código-fonte (React + esbuild), dados editáveis e testes. Veja `prototipo/LEIAME.md` |
+| `logo-conectatreina-v2.svg`, `simbolo-conectatreina-v2.svg` | Marca do ConectaTreina |
+
+## Atualizar o protótipo
+
+```
+cd prototipo
+npm install
+npm test
+npm run build
+```
+
+O `npm run build` gera `prototipo/dist/index.html` e atualiza `docs/index.html`. Depois de enviar ao GitHub, a página publicada se atualiza sozinha em alguns minutos.

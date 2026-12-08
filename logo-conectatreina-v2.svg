@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" role="img" aria-label="ConectaTreina · Biblioteca Digital de Aprendizagem">
+  <rect x="4" y="8" width="48" height="48" rx="12" fill="#B1232D"/>
+  <path d="M35.7 24.3A10.8 10.8 0 1 0 35.7 39.7" fill="none" stroke="#fff" stroke-width="4.3" stroke-linecap="round"/>
+  <circle cx="37.8" cy="32" r="3.2" fill="#fff"/>
+  <text x="66" y="34" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-size="24" letter-spacing="-0.6" fill="#1D2125"><tspan font-weight="750">Conecta</tspan><tspan font-weight="400">Treina</tspan></text>
+  <text x="66" y="51" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#6B737B">BIBLIOTECA DIGITAL DE APRENDIZAGEM</text>
+</svg>

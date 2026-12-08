@@ -1,0 +1,13 @@
+node_modules/
+prototipo/dist/
+.DS_Store
+Thumbs.db
+~$*
+
+# Documentos do projeto: ficam só nesta máquina, fora do repositório público
+PDR_ConectaTreina.md
+planejamento_inicial.md
+*.pptx
+logo-conectatreina.png
+logo-conectatreina.svg
+simbolo-conectatreina.svg
