@@ -10,7 +10,7 @@ O protótipo abre no navegador, no computador ou no celular, sem instalar nada. 
 
 - **Login** de demonstração, pronto para virar acesso por usuário.
 - **Início** com boas-vindas, **Começar Ambientação**, etapas clicáveis e atalhos que mudam conforme o tópico selecionado.
-- **Guia da Lia**, na abertura e no menu do perfil, para começar uma trilha, buscar materiais ou praticar. O aceno se repete no Início, com controle de pausa e suporte à preferência por movimento reduzido.
+- **Guia da Lia**, na abertura e no menu do perfil, para começar uma trilha, buscar materiais ou praticar. No Início, a Lia completa o aceno, descansa por 10 segundos e repete. Há um controle de pausa e suporte à preferência por movimento reduzido.
 - Cabeçalho com menu **Tópicos**, sino de **Novidades** e menu do perfil (com **Sair**).
 - **Minhas trilhas**: Ambientação (4 etapas) e Capacitação Continuada (3 etapas). Concluir uma etapa avança o progresso.
 - **Biblioteca** com busca, que ignora acentos, e filtros por categoria, tema, célula, formato e público.
