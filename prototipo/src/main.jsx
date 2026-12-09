@@ -4,6 +4,7 @@ import App from './App.jsx'
 import './fonte.css'
 import './estilos.css'
 import './acolhimento.css'
+import './inicio.css'
 import './topicos.css'
 
 createRoot(document.getElementById('raiz')).render(

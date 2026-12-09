@@ -63,6 +63,7 @@ export function ExplorarTopicos({ selecionado, aoSelecionar }) {
   const previaRef = useRef(null)
   const previsoes = previsualizar(app)
   const ativo = TOPICOS_POR_ID[selecionado]
+  const novidade = app.destaques.novidade
 
   const navegar = (e, indice) => {
     const colunas = getComputedStyle(e.currentTarget.parentElement).gridTemplateColumns.split(' ').length
@@ -89,8 +90,12 @@ export function ExplorarTopicos({ selecionado, aoSelecionar }) {
   return (
     <section className="explorador" aria-labelledby="explorador-titulo">
       <div className="explorador-cab">
-        <h2 id="explorador-titulo">Explore por tópico</h2>
-        <span>Escolha um tópico para ver seus atalhos.</span>
+        <h2 id="explorador-titulo" tabIndex={-1}>Explore por tópico</h2>
+        <a className="abertura-novidade" href={`#conteudo-${novidade.conteudoId}`}>
+          <Icone nome="sino" tamanho={17} />
+          <span><strong>Novidade</strong> {novidade.rotulo}</span>
+          <Icone nome="direita" tamanho={16} />
+        </a>
       </div>
       <div className="explorador-grade">
         <div className="explorador-abas" role="tablist" aria-labelledby="explorador-titulo">
