@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import Icone from '../componentes/Icone.jsx'
 import Rota from '../componentes/Rota.jsx'
 import { CabecalhoPagina, IconeFormato, Metadados, Progresso, Selo, ir } from '../componentes/Comuns.jsx'
+import { CabecalhoTopico } from '../componentes/Topicos.jsx'
 import Visualizador from '../componentes/Visualizador.jsx'
 import { useApp } from '../estado.jsx'
 import { ROTULO_SITUACAO } from '../logica.js'
@@ -10,14 +11,18 @@ const rotuloBotao = (t) => (t.completa ? 'Rever trilha' : t.feitas === 0 ? 'Inic
 
 export function MinhasTrilhas() {
   const { trilhas, porId, selecionarEtapa } = useApp()
+  const feitas = trilhas.reduce((total, t) => total + t.feitas, 0)
+  const etapas = trilhas.reduce((total, t) => total + t.total, 0)
   return (
     <div className="pagina">
-      <CabecalhoPagina titulo="Minhas trilhas" descricao="Sequências recomendadas para chegar à operação e manter o atendimento atualizado." />
+      <CabecalhoTopico topico="trilhas" descricao="Siga a Ambientação ou retome sua Capacitação Continuada de onde parou.">
+        <p className="topico-contador"><strong>{feitas}/{etapas}</strong><span>etapas concluídas</span></p>
+      </CabecalhoTopico>
       <div className="trilhas-lista">
         {trilhas.map((t) => {
           const formatos = [...new Set(t.etapas.map((e) => porId[e.conteudoId].formato))]
           return (
-            <article key={t.id} className={`trilha-card tc-${t.categoria}`}>
+            <article key={t.id} className={`trilha-card tc-${t.categoria}`} data-tom={t.categoria === 'ambientacao' ? 'vermelho' : 'verde'}>
               <div className="trilha-card-cab">
                 <Selo categoria={t.categoria}>{t.rotulo}</Selo>
                 <h2><a href={`#trilha-${t.id}`}>{t.nome}</a></h2>
@@ -28,6 +33,10 @@ export function MinhasTrilhas() {
                 <div><dt>Etapas</dt><dd>{t.total}</dd></div>
                 <div><dt>Tipos de conteúdo</dt><dd>{formatos.join(', ')}</dd></div>
               </dl>
+              <p className="trilha-proximo">
+                <Icone nome={t.completa ? 'check' : 'trilhas'} tamanho={18} />
+                <span>{t.atual ? <><strong>Próxima etapa</strong> · {t.atual.titulo}</> : <strong>Trilha concluída</strong>}</span>
+              </p>
               <Rota trilha={t} tamanho="pequeno" duracao={false} />
               <div className="trilha-card-pe">
                 <Progresso feitas={t.feitas} total={t.total} />
@@ -59,7 +68,7 @@ export function Trilha({ id }) {
 
   return (
     <div className="pagina pagina-trilha">
-      <header className="trilha-capa">
+      <header className="trilha-capa" data-tom={t.categoria === 'ambientacao' ? 'vermelho' : 'verde'}>
         <div className="trilha-capa-txt">
           <Selo categoria={t.categoria}>{t.rotulo}</Selo>
           <h1 id="titulo-pagina" tabIndex={-1}>{t.nome}</h1>

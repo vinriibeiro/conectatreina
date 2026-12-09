@@ -5,6 +5,22 @@ import { useApp } from '../estado.jsx'
 import { dicaVigente } from '../logica.js'
 import { TOPICOS, TOPICOS_POR_ID } from '../topicos.js'
 
+export function CabecalhoTopico({ topico, titulo, descricao, children }) {
+  const t = TOPICOS_POR_ID[topico]
+  return (
+    <header className="topico-cabecalho" data-tom={t.tom}>
+      <div className="topico-intro">
+        <IconeTopico topico={t} tamanho={26} />
+        <div>
+          <h1 id="titulo-pagina" tabIndex={-1}>{titulo ?? t.nome}</h1>
+          <p>{descricao ?? t.desc}</p>
+        </div>
+      </div>
+      {children && <div className="topico-cab-lateral">{children}</div>}
+    </header>
+  )
+}
+
 export function TopicosRelacionados({ atual }) {
   const topico = TOPICOS_POR_ID[atual]
   if (!topico) return null
@@ -60,7 +76,7 @@ export function ExplorarTopicos({ selecionado, aoSelecionar }) {
 
   const abrirPrevia = (t, hash) => {
     if (!hash.startsWith('conteudo-')) return
-    app.setOrigem({ tela: t.id === 'faq' ? 'interacao' : t.id, hash: t.hash })
+    app.setOrigem({ tela: t.id, hash: t.hash })
   }
 
   const selecionar = (e, id) => {

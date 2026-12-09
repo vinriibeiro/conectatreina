@@ -6,7 +6,7 @@ import { GuiaLia } from './componentes/Lia.jsx'
 import { TopicosRelacionados } from './componentes/Topicos.jsx'
 import { CONFIG, FAQS } from './dados.js'
 import { useApp } from './estado.jsx'
-import { TOPICOS, topicoDaRota } from './topicos.js'
+import { TOPICOS, TOPICOS_POR_ID, topicoDaRota } from './topicos.js'
 import { FILTROS_VAZIOS, filtrarConteudos, formatarData } from './logica.js'
 import Inicio from './telas/Inicio.jsx'
 import { MinhasTrilhas, NaoEncontrada, Trilha } from './telas/Trilhas.jsx'
@@ -15,12 +15,13 @@ import Conteudo from './telas/Conteudo.jsx'
 import Videos from './telas/Videos.jsx'
 import Pratica from './telas/Pratica.jsx'
 import Interacao from './telas/Interacao.jsx'
+import Faq from './telas/Faq.jsx'
 import Pausa from './telas/Pausa.jsx'
 import Catalogo from './telas/Catalogo.jsx'
 import Login from './telas/Login.jsx'
 
-const TELAS_SIMPLES = ['inicio', 'trilhas', 'biblioteca', 'videos', 'pratica', 'provas', 'interacao', 'pausa', 'catalogo']
-const SECOES_INTERACAO = ['faq', 'calendario', 'aniversariantes', 'reacao', 'sugestoes']
+const TELAS_SIMPLES = ['inicio', ...TOPICOS.map((topico) => topico.id), 'catalogo']
+const SECOES_INTERACAO = ['calendario', 'aniversariantes', 'reacao', 'sugestoes']
 
 function analisar(hash) {
   const h = decodeURIComponent(hash.replace(/^#/, '')) || 'inicio'
@@ -319,14 +320,15 @@ function Portal() {
     case 'conteudo': tela = <Conteudo key={rota.id} id={rota.id} />; break
     case 'videos': tela = <Videos />; break
     case 'pratica': case 'provas': tela = <Pratica aba={rota.tela} />; break
-    case 'interacao': tela = <Interacao />; break
+    case 'faq': tela = <Faq />; break
+    case 'interacao': tela = <Interacao secao={rota.secao} />; break
     case 'pausa': tela = <Pausa />; break
     case 'catalogo': tela = <Catalogo aoReiniciar={abrirReinicio} />; break
     default: tela = <NaoEncontrada />
   }
 
   return (
-    <div className="app">
+    <div className="app" data-topico={atual ?? undefined}>
       <a className="pular" href="#conteudo-principal" onClick={(e) => { e.preventDefault(); document.getElementById('conteudo-principal').focus() }}>Ir para o conteúdo</a>
       <header className="cabecalho">
         <div className="cabecalho-int">
@@ -345,7 +347,7 @@ function Portal() {
         </div>
       </header>
 
-      <main id="conteudo-principal" tabIndex={-1} className={`principal tela-${rota.tela}`}>
+      <main id="conteudo-principal" tabIndex={-1} className={`principal tela-${rota.tela}`} data-tom={TOPICOS_POR_ID[atual]?.tom}>
         {rota.tela !== 'inicio' && (
           <nav className="caminho" aria-label="Caminho da página">
             <ol>

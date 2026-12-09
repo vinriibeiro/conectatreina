@@ -1,32 +1,35 @@
 import { useRef, useState } from 'react'
 import Icone from '../componentes/Icone.jsx'
-import { AvisoSimulacao, CabecalhoPagina } from '../componentes/Comuns.jsx'
-import { ListaFaq } from '../componentes/Visualizador.jsx'
+import { AvisoSimulacao } from '../componentes/Comuns.jsx'
+import { CabecalhoTopico } from '../componentes/Topicos.jsx'
 import { ANIVERSARIANTES, EVENTOS, TRILHAS } from '../dados.js'
 import { useApp } from '../estado.jsx'
 import { dataLocal, formatarDataLonga, isoLocal } from '../logica.js'
 
-const SECOES = [['faq', 'Dúvidas frequentes'], ['calendario', 'Calendário'], ['aniversariantes', 'Aniversariantes'], ['reacao', 'Avaliar treinamento'], ['sugestoes', 'Sugestões de conteúdo']]
+const SECOES = [
+  ['calendario', 'Calendário', 'calendario'], ['aniversariantes', 'Aniversariantes', 'aniversario'],
+  ['reacao', 'Avaliar treinamento', 'estrela'], ['sugestoes', 'Sugestões de conteúdo', 'sugestao'],
+  ['faq', 'Dúvidas frequentes', 'faq'],
+]
 const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
 
-function Calendario() {
+function Calendario({ proximo }) {
   const { porId } = useApp()
   const hoje = isoLocal()
   const mesHoje = hoje.slice(0, 7)
-  const inicial = EVENTOS.some((e) => e.data.startsWith(mesHoje)) ? mesHoje : EVENTOS[0].data.slice(0, 7)
+  const inicial = (proximo ?? EVENTOS[0])?.data.slice(0, 7) ?? mesHoje
   const [mes, setMes] = useState(inicial)
-  const proximoEvento = EVENTOS.find((e) => e.data >= hoje && e.data.startsWith(mes)) ?? EVENTOS.find((e) => e.data.startsWith(mes))
-  const [dia, setDia] = useState(proximoEvento?.data ?? null)
+  const [dia, setDia] = useState((proximo ?? EVENTOS[0])?.data ?? null)
   const [a, m] = mes.split('-').map(Number)
   const primeiro = new Date(a, m - 1, 1).getDay()
   const nDias = new Date(a, m, 0).getDate()
   const nome = new Date(a, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
-  const mudar = (d) => {
-    const x = new Date(a, m - 1 + d, 1)
-    const novo = isoLocal(x).slice(0, 7)
+  const mostrarMes = (novo) => {
     setMes(novo)
-    setDia(EVENTOS.find((e) => e.data.startsWith(novo))?.data ?? null)
+    const eventos = EVENTOS.filter((e) => e.data.startsWith(novo))
+    setDia((eventos.find((e) => e.data >= hoje) ?? eventos[0])?.data ?? null)
   }
+  const mudar = (d) => mostrarMes(isoLocal(new Date(a, m - 1 + d, 1)).slice(0, 7))
   const celulas = [...Array(primeiro).fill(null), ...Array.from({ length: nDias }, (_, i) => `${mes}-${String(i + 1).padStart(2, '0')}`)]
   const doDia = EVENTOS.filter((e) => e.data === dia)
   const doMes = EVENTOS.filter((e) => e.data.startsWith(mes))
@@ -74,6 +77,7 @@ function Calendario() {
             </ul>
           </>
         ) : <p className="leve">Nenhum evento neste mês.</p>}
+        {mes !== inicial && <button type="button" className="link cal-voltar" onClick={() => mostrarMes(inicial)}>Voltar ao mês da agenda</button>}
         {doMes.length > 1 && (
           <>
             <h3 className="cal-sub">No mês</h3>
@@ -224,16 +228,30 @@ function Sugestao() {
   )
 }
 
-export default function Interacao() {
+export default function Interacao({ secao }) {
+  const proximo = EVENTOS.find((evento) => evento.data >= isoLocal())
+  const [aberturasAgenda, setAberturasAgenda] = useState(0)
   return (
     <div className="pagina">
-      <CabecalhoPagina titulo="Espaço de interação" descricao="Dúvidas, agenda, aniversariantes e espaço para avaliar treinamentos e sugerir temas." />
-      <nav className="sub-nav" aria-label="Seções desta página">
-        {SECOES.map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
+      <CabecalhoTopico topico="interacao" titulo="Espaço de interação"
+        descricao="Consulte a agenda, celebre com a equipe e compartilhe sugestões de treinamento.">
+        {proximo && (
+          <a className="topico-evento" href="#calendario" onClick={() => setAberturasAgenda((n) => n + 1)}>
+            <span>Próximo encontro · {dataLocal(proximo.data).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span>
+            <strong>{proximo.titulo}</strong>
+            <Icone nome="direita" tamanho={16} />
+          </a>
+        )}
+      </CabecalhoTopico>
+      <nav className="sub-nav" aria-label="Acessos do Espaço de interação">
+        {SECOES.map(([id, titulo, icone]) => (
+          <a key={id} href={`#${id}`} aria-current={secao === id ? 'location' : undefined}>
+            <Icone nome={icone} tamanho={18} /> {titulo}
+          </a>
+        ))}
       </nav>
       <div className="inter-grade">
-        <section id="faq" className="secao" aria-labelledby="s-faq"><h2 id="s-faq"><Icone nome="faq" /> Dúvidas frequentes</h2><ListaFaq abertaInicial="faq-versao-vigente" /></section>
-        <section id="calendario" className="secao" aria-labelledby="s-cal"><h2 id="s-cal"><Icone nome="calendario" /> Calendário</h2><Calendario /></section>
+        <section id="calendario" className="secao" aria-labelledby="s-cal"><h2 id="s-cal"><Icone nome="calendario" /> Calendário</h2><Calendario key={aberturasAgenda} proximo={proximo} /></section>
         <section id="aniversariantes" className="secao" aria-labelledby="s-ani">
           <h2 id="s-ani"><Icone nome="aniversario" /> Aniversariantes de dezembro</h2>
           <ul className="aniv">

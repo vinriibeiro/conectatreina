@@ -24,6 +24,5 @@ export const TOPICOS_POR_ID = Object.fromEntries(TOPICOS.map((topico) => [topico
 export function topicoDaRota(rota, origem) {
   const r = rota.tela === 'conteudo' ? (origem ?? { tela: 'biblioteca' }) : rota
   if (r.tela === 'trilha') return 'trilhas'
-  if (r.tela === 'interacao') return r.secao === 'faq' || r.hash === 'faq' ? 'faq' : 'interacao'
   return TOPICOS.some((t) => t.id === r.tela) ? r.tela : null
 }

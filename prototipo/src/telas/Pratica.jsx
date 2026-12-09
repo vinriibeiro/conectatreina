@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import Icone from '../componentes/Icone.jsx'
-import { AvisoSimulacao, CabecalhoPagina, IconeFormato, ir } from '../componentes/Comuns.jsx'
+import { AvisoSimulacao, IconeFormato, ir } from '../componentes/Comuns.jsx'
+import { CabecalhoTopico } from '../componentes/Topicos.jsx'
 import { ATIVIDADES } from '../dados.js'
 import { useApp } from '../estado.jsx'
 
@@ -15,6 +16,8 @@ const DETALHE = {
   pratica: (a) => `${a.itens.length} itens de conferência e escolha da mensagem`,
   prova: (a) => `${a.questoes.length} questões · instruções, envio e resultado da tentativa`,
 }
+
+const ACOES = { quiz: 'Responder quiz', jogo: 'Abrir jogo', pratica: 'Iniciar prática', prova: 'Abrir simulação' }
 
 export default function Pratica({ aba }) {
   const { porId } = useApp()
@@ -33,7 +36,9 @@ export default function Pratica({ aba }) {
 
   return (
     <div className="pagina">
-      <CabecalhoPagina titulo="Prática e avaliações" descricao="Pratique com quizzes e jogos curtos e faça a verificação de aprendizagem em modo de simulação." />
+      <CabecalhoTopico topico={atual.id} descricao={atual.id === 'provas'
+        ? 'Confira as instruções e acompanhe o resultado da sua tentativa de demonstração.'
+        : 'Aplique o que aprendeu em exercícios sobre a rotina de atendimento.'} />
       <div className="abas" role="tablist" aria-label="Tipo de atividade">
         {ABAS.map((a, i) => (
           <button key={a.id} type="button" role="tab" id={`aba-${a.id}`} aria-selected={a.id === atual.id} aria-controls="painel-aba"
@@ -44,7 +49,7 @@ export default function Pratica({ aba }) {
         ))}
       </div>
       <div id="painel-aba" role="tabpanel" aria-labelledby={`aba-${atual.id}`} className="aba-painel">
-        {atual.id === 'provas' && <AvisoSimulacao>As provas desta demonstração são simulações. Pontuação e regras de aprovação de produção serão definidas pela Equipe de Treinamento com a TI.</AvisoSimulacao>}
+        {atual.id === 'provas' && <AvisoSimulacao>Prova simulada. A Equipe de Treinamento e a TI definirão as regras de aprovação para o piloto.</AvisoSimulacao>}
         <ul className="ativ-lista">
           {atividades.map(([id, a]) => {
             const c = porId[a.conteudoId]
@@ -52,12 +57,12 @@ export default function Pratica({ aba }) {
               <li key={id} className="ativ-card">
                 <IconeFormato formato={c.formato} categoria={c.categoria} tamanho={24} />
                 <div>
-                  <p className="leve">{c.formato} · {c.duracao}</p>
+                  <p className="ativ-rotulo">{c.formato} · {c.duracao}</p>
                   <h2>{c.titulo}</h2>
                   <p>{c.descricao}</p>
                   <p className="leve">{DETALHE[a.tipo](a)}</p>
                 </div>
-                <a className="btn btn-pri" href={`#conteudo-${c.id}`}>{a.tipo === 'prova' ? 'Abrir simulação' : 'Começar'} <Icone nome="direita" /></a>
+                <a className="btn btn-pri" href={`#conteudo-${c.id}`}>{ACOES[a.tipo]} <Icone nome="direita" /></a>
               </li>
             )
           })}

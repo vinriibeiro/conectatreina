@@ -14,6 +14,8 @@ export function ProvedorApp({ children }) {
   const [prefs, setPrefs] = useState(() => ({ ...PREFS_PADRAO, ...ler(CHAVES.prefs, {}) }))
   // Estado de navegação: só na memória da sessão.
   const [biblioteca, setBiblioteca] = useState({ consulta: '', filtros: FILTROS_VAZIOS })
+  const [buscaFaq, setBuscaFaq] = useState('')
+  const [filtroVideos, setFiltroVideos] = useState('todos')
   const [origem, setOrigem] = useState(null)
   const [etapaSelecionada, setEtapaSelecionada] = useState({})
   const [aviso, setAviso] = useState('')
@@ -45,7 +47,7 @@ export function ProvedorApp({ children }) {
     entrar: (email, manter) => { const n = { email: email.trim().toLowerCase() }; gravarSessao(n, manter); setSessao(n) },
     sair: () => { gravarSessao(null); setSessao(null); setOrigem(null); window.history.replaceState(null, '', '#inicio') },
     conteudos, porId, trilhas, destaques, progresso, prefs, edicoes,
-    biblioteca, setBiblioteca, origem, setOrigem, aviso, anunciar,
+    biblioteca, setBiblioteca, buscaFaq, setBuscaFaq, filtroVideos, setFiltroVideos, origem, setOrigem, aviso, anunciar,
     trilhaDoConteudo: (id) => {
       for (const t of trilhas) {
         const e = t.etapas.find((x) => x.conteudoId === id || x.complementos?.includes(id))
@@ -80,6 +82,8 @@ export function ProvedorApp({ children }) {
       setEdicoes({ conteudos: {}, novidade: null })
       setPrefs(PREFS_PADRAO)
       setBiblioteca({ consulta: '', filtros: FILTROS_VAZIOS })
+      setBuscaFaq('')
+      setFiltroVideos('todos')
       setEtapaSelecionada({})
       setOrigem(null)
       anunciar('Demonstração reiniciada. As trilhas voltaram para o início.')
