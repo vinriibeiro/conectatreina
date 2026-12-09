@@ -5,7 +5,7 @@ import { CHAVES, FILTROS_VAZIOS, aplicarEdicoes, apagar, estadoTrilha, gravar, g
 const Ctx = createContext(null)
 export const useApp = () => useContext(Ctx)
 
-const PREFS_PADRAO = { legendas: true, velocidade: 1 }
+const PREFS_PADRAO = { legendas: true, velocidade: 1, acenoPausado: false }
 
 export function ProvedorApp({ children }) {
   const [sessao, setSessao] = useState(lerSessao)

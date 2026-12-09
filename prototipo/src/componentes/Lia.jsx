@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Icone from './Icone.jsx'
 import { Dialogo } from './Comuns.jsx'
 import { useApp } from '../estado.jsx'
@@ -6,21 +6,7 @@ import retratoLia from '../midia/lia.webp'
 import acenoLia from '../midia/lia-aceno.webp'
 import repousoLia from '../midia/lia-repouso.webp'
 
-const CHAVE_ACENO = 'conectatreina:lia-aceno:v1'
-let acenoVistoNoDocumento = false
-
-export function Lia({ className = '', cenario = true, acenar = false }) {
-  const [animar] = useState(() => {
-    if (!acenar || acenoVistoNoDocumento || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return false
-    try { return sessionStorage.getItem(CHAVE_ACENO) !== '1' } catch { return true }
-  })
-
-  useEffect(() => {
-    if (!animar) return
-    acenoVistoNoDocumento = true
-    try { sessionStorage.setItem(CHAVE_ACENO, '1') } catch { /* Usa o estado deste documento. */ }
-  }, [animar])
-
+export function Lia({ className = '', cenario = true, acenar = false, pausado = false }) {
   return (
     <span className={`mascote ${className}`} aria-hidden="true">
       {cenario && (
@@ -33,7 +19,7 @@ export function Lia({ className = '', cenario = true, acenar = false }) {
         </svg>
       )}
       <picture>
-        {animar && <source media="(prefers-reduced-motion: no-preference)" srcSet={acenoLia} />}
+        {acenar && !pausado && <source media="(prefers-reduced-motion: no-preference)" srcSet={acenoLia} />}
         <img src={acenar ? repousoLia : retratoLia} alt="" draggable="false" />
       </picture>
     </span>
