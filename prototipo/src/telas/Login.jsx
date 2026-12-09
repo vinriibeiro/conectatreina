@@ -43,7 +43,7 @@ export default function Login() {
   return (
     <div className="login">
       <aside className="login-arte">
-        <Assinatura tamanho={40} />
+        <Assinatura tamanho={52} />
         <div className="login-arte-meio">
           <div className="login-recepcao">
             <h2>Aprenda no seu ritmo desde o primeiro dia.</h2>

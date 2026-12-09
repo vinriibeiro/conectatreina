@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="ConectaTreina">
-  <rect width="40" height="40" rx="10" fill="#B1232D"/>
-  <path d="M26.4 13.6A9 9 0 1 0 26.4 26.4" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
-  <circle cx="28.2" cy="20" r="2.7" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="144 368 288 288" role="img" aria-label="Conect Treina">
+  <path fill="#D32D2F" d="M203 399h64l34 34-48 48v-52h-80zM204 440h38v71l-32-32-59 59v-43z"/>
+  <path fill="#F9BF2E" d="M263 375h43l54 54v37h-71l31-33zM371 398l31 30v61l-37 37-47-49h53z"/>
+  <path fill="#2C7A3D" d="M424 486v43l-53 55h-37v-71l31 32zM323 542v52h80l-30 31h-64l-34-35z"/>
+  <path fill="#1E62B0" d="M210 499l48 48h-54v79l-30-30v-62zM215 558h72l-32 32 58 58h-43l-55-54z"/>
 </svg>

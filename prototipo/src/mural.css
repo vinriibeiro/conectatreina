@@ -1,0 +1,177 @@
+.mural {
+  --mural-tinta: #20392f;
+  margin-bottom: 24px;
+  padding: clamp(16px, 2.4vw, 30px);
+  border: 1px solid #dedfd3;
+  border-radius: 20px;
+  background: radial-gradient(#dedfd2 1px, transparent 1px) 0 0 / 18px 18px, #f7f7ef;
+  box-shadow: var(--sombra);
+}
+
+.mural-cab, .mural-identidade, .mural-acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mural-cab { justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.mural-identidade { gap: 14px; }
+.mural-marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border: 1px solid #e4e5db;
+  border-radius: 15px;
+  background: #fff;
+}
+.mural-cab h2 {
+  color: var(--mural-tinta);
+  font-size: clamp(25px, 3.1vw, 39px);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+.mural-cab p { margin: 5px 0 0; color: #49574e; font-size: 14px; }
+.mural-acoes { flex-wrap: wrap; gap: 8px; }
+.mural-acoes .btn { font-size: 14px; }
+.mural-publicar { background: var(--mural-tinta); color: #fff; }
+.mural-publicar:hover { background: #315344; }
+
+.mural-desafio {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 16px 18px;
+  border: 1px solid #e6d9b8;
+  border-radius: 14px;
+  background: #fff9e9;
+  color: #433419;
+}
+.mural-desafio-icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #fae9b8;
+  color: #6f4c13;
+}
+.mural-desafio h3 { margin: 2px 0 4px; font-size: clamp(17px, 2vw, 21px); }
+.mural-desafio p { margin: 0; font-size: 14px; }
+.mural-desafio p:first-child { color: #705013; font-size: 12px; font-weight: 750; }
+
+.mural-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 12px; }
+.mural-coluna {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--mural-borda);
+  border-radius: 14px;
+  background: var(--mural-coluna);
+}
+.mural-coluna[data-cor="amarelo"] {
+  --mural-coluna: #faf3dc;
+  --mural-borda: #e8d8ac;
+  --post-it: #fff0ba;
+  --post-it-dobra: #ead18a;
+  --mural-cor: #61450e;
+}
+.mural-coluna[data-cor="azul"] {
+  --mural-coluna: #edf3f8;
+  --mural-borda: #cedfec;
+  --post-it: #dceffd;
+  --post-it-dobra: #b4d4ed;
+  --mural-cor: #214a70;
+}
+.mural-coluna[data-cor="vermelho"] {
+  --mural-coluna: #f9efef;
+  --mural-borda: #ebd6d6;
+  --post-it: #fce1e5;
+  --post-it-dobra: #eab8c1;
+  --mural-cor: #7c3447;
+}
+.mural-coluna[data-cor="verde"] {
+  --mural-coluna: #edf3ea;
+  --mural-borda: #d3e2cf;
+  --post-it: #e1efd9;
+  --post-it-dobra: #bed7b5;
+  --mural-cor: #34573a;
+}
+.mural-coluna-cab { display: flex; align-items: center; gap: 8px; color: var(--mural-cor); }
+.mural-coluna-cab h3 { font-size: 14px; }
+.mural-coluna-icone, .mural-contagem {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--post-it);
+}
+.mural-contagem { width: auto; min-width: 23px; height: 23px; padding: 0 5px; margin-left: auto; font-size: 12px; font-weight: 750; }
+
+.post-it {
+  position: relative;
+  padding: 14px 12px 8px;
+  border: 1px solid var(--mural-borda);
+  border-radius: 8px 8px 13px 8px;
+  background: var(--post-it);
+  box-shadow: 0 2px 3px #28381e0c;
+}
+.post-it::after {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px 0 12px;
+  background: linear-gradient(135deg, var(--post-it-dobra) 50%, var(--mural-coluna) 51%);
+  content: '';
+  pointer-events: none;
+}
+.post-it h4 { margin: 0 0 7px; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.mural-texto { white-space: pre-wrap; overflow-wrap: anywhere; }
+.post-it-texto { margin-bottom: 12px; color: #314039; font-size: 13px; line-height: 1.52; }
+.post-it-autor { margin: 0; color: var(--mural-cor); font-size: 11.5px; font-weight: 750; overflow-wrap: anywhere; }
+.post-it-comentar, .mural-adicionar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mural-cor);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.post-it-comentar { margin: 2px 0 0 -8px; }
+.post-it-comentar:hover { background: #ffffff70; text-decoration: underline; }
+.mural-adicionar { justify-content: center; min-height: 42px; border: 1px dashed var(--mural-borda); }
+.mural-adicionar:hover { background: var(--post-it); border-color: var(--mural-cor); }
+.mural-rodape { display: flex; align-items: center; gap: 7px; margin: 14px 0 0; color: #49574e; font-size: 12px; }
+.mural-rodape svg { flex: none; }
+
+.mural .dialogo h2 { overflow-wrap: anywhere; }
+.mural-conversa { margin: 14px 0; padding: 12px 0 0; border-top: 1px solid var(--linha); }
+.mural-conversa h3 { margin-bottom: 8px; }
+.mural-conversa ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mural-conversa li { padding: 10px 12px; border-radius: 8px; background: var(--fundo); font-size: 14px; overflow-wrap: anywhere; }
+.mural-conversa li p { margin: 2px 0 0; }
+.mural-aviso-copia { margin-top: 6px; color: var(--mural-tinta); font-size: 13px; }
+
+@media (max-width: 960px) {
+  .mural-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .mural-cab { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .mural-grade { grid-template-columns: minmax(0, 1fr); }
+  .mural-marca { width: 50px; height: 50px; }
+  .mural-acoes .btn { padding-inline: 13px; }
+  .mural-rodape { align-items: flex-start; }
+}

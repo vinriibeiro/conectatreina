@@ -40,15 +40,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .rotulo { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--cinza); margin: 0 0 6px; }
 
 /* ---------- Marca ---------- */
-.marca-simbolo { display: inline-flex; flex: none; }
-.assinatura { display: inline-flex; align-items: center; gap: 11px; }
-.assinatura > svg { flex: none; }
-.assinatura-txt { display: flex; flex-direction: column; line-height: 1.1; }
-.assinatura-nome { font-size: 19px; font-weight: 750; letter-spacing: -0.025em; color: var(--azul-noite); }
-.assinatura-nome span { font-weight: 400; }
-.assinatura-sub { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--cinza); margin-top: 4px; }
-.assinatura-claro .assinatura-nome { color: #fff; }
-.assinatura-claro .assinatura-sub { color: rgba(255, 255, 255, .66); }
+.marca-recorte {
+  position: relative;
+  display: block;
+  flex: none;
+  height: var(--altura-marca);
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+.marca-recorte img { position: absolute; display: block; max-width: none; height: auto; }
+.marca-logo { width: calc(var(--altura-marca) * 745 / 282); }
+.marca-logo img { width: 137.45%; left: -19.33%; top: -131.56%; }
+.marca-simbolo { width: var(--altura-marca); }
+.marca-simbolo img { width: 358.04%; left: -50.35%; top: -129.02%; }
 
 /* ---------- Cabeçalho e menus ---------- */
 .cabecalho { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .98); border-bottom: 1px solid var(--linha); box-shadow: 0 1px 0 rgba(15, 39, 71, .02); }
@@ -680,12 +684,10 @@ tr.editando td { background: var(--fundo); }
   .inter-grade, .cal { grid-template-columns: minmax(0, 1fr); }
   .trilha-capa { grid-template-columns: minmax(0, 1fr); }
   .humor-opcoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .assinatura-sub { display: none; }
 }
 @media (max-width: 720px) {
   :root { --cab: 60px; }
   .cabecalho-int { padding: 0 14px; gap: 10px; }
-  .assinatura-nome { font-size: 17px; }
   .cab-acoes { gap: 6px; }
   .topo-busca { width: 42px; padding: 0; justify-content: center; }
   .topo-busca-txt, .topo-busca kbd, .btn-cab-txt { display: none; }

@@ -17,6 +17,7 @@ Todo o conteúdo está em `src/dados.js`:
 | `ATIVIDADES` | Quiz, jogo, prova e prática. |
 | `DESTAQUES` | Dúvida, Novidade do mês, Espaço interativo e fila editorial (a novidade aparece no Início; tudo aparece no sino de Novidades do cabeçalho). São os textos que ficavam entre colchetes no slide 9. |
 | `FAQS`, `EVENTOS`, `ANIVERSARIANTES` | Conteúdo da tela de Interação. |
+| `MURAL` | Desafio, categorias e post-its fictícios que aparecem no mural da turma. |
 | `CUIDADOS`, `HUMORES`, `DICAS_SEMANAIS`, `PAUTA_BEM_ESTAR` | Conteúdo do Pausa para Cuidar. A dica exibida é a mais recente cuja `semanaInicio` já passou. |
 | `PROGRESSO_INICIAL` | O estado em que a demonstração abre. |
 
@@ -35,3 +36,5 @@ npm run build   # gera dist/index.html
 ## O que fica guardado no navegador
 
 Ficam guardados só o progresso fictício (etapas concluídas e vídeos vistos), as edições feitas no catálogo, as preferências do player e a escolha de pausar as animações da Lia. A escolha de humor do Pausa para Cuidar existe apenas enquanto aquela tela está aberta. Ela não vai para o armazenamento, para o endereço da página nem para a rede.
+
+O endereço `#mural` abre o mural após o login. Durante a sessão, as publicações e os comentários acompanham a pessoa ao navegar pelo protótipo. Ao recarregar a página, sair ou reiniciar a demonstração, o mural volta aos post-its de exemplo.

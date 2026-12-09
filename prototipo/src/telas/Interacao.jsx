@@ -5,8 +5,10 @@ import { CabecalhoTopico } from '../componentes/Topicos.jsx'
 import { ANIVERSARIANTES, EVENTOS, TRILHAS } from '../dados.js'
 import { useApp } from '../estado.jsx'
 import { dataLocal, formatarDataLonga, isoLocal } from '../logica.js'
+import Mural from './Mural.jsx'
 
 const SECOES = [
+  ['mural', 'Mural da turma', 'mural'],
   ['calendario', 'Calendário', 'calendario'], ['aniversariantes', 'Aniversariantes', 'aniversario'],
   ['reacao', 'Avaliar treinamento', 'estrela'], ['sugestoes', 'Sugestões de conteúdo', 'sugestao'],
   ['faq', 'Dúvidas frequentes', 'faq'],
@@ -234,7 +236,7 @@ export default function Interacao({ secao }) {
   return (
     <div className="pagina">
       <CabecalhoTopico topico="interacao" titulo="Espaço de interação"
-        descricao="Consulte a agenda, celebre com a equipe e compartilhe sugestões de treinamento.">
+        descricao="Participe do mural da turma, consulte a agenda e compartilhe sugestões de treinamento.">
         {proximo && (
           <a className="topico-evento" href="#calendario" onClick={() => setAberturasAgenda((n) => n + 1)}>
             <span>Próximo encontro · {dataLocal(proximo.data).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span>
@@ -250,6 +252,7 @@ export default function Interacao({ secao }) {
           </a>
         ))}
       </nav>
+      <Mural />
       <div className="inter-grade">
         <section id="calendario" className="secao" aria-labelledby="s-cal"><h2 id="s-cal"><Icone nome="calendario" /> Calendário</h2><Calendario key={aberturasAgenda} proximo={proximo} /></section>
         <section id="aniversariantes" className="secao" aria-labelledby="s-ani">

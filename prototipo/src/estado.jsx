@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
-import { CONFIG, CONTEUDOS, DESTAQUES, PROGRESSO_INICIAL, TRILHAS } from './dados.js'
+import { CONFIG, CONTEUDOS, DESTAQUES, MURAL, PROGRESSO_INICIAL, TRILHAS } from './dados.js'
 import { CHAVES, FILTROS_VAZIOS, aplicarEdicoes, apagar, estadoTrilha, gravar, gravarSessao, isoLocal, ler, lerSessao, perfilDoEmail } from './logica.js'
 
 const Ctx = createContext(null)
@@ -12,6 +12,7 @@ export function ProvedorApp({ children }) {
   const [progresso, setProgresso] = useState(() => ({ ...PROGRESSO_INICIAL, ...ler(CHAVES.progresso, {}) }))
   const [edicoes, setEdicoes] = useState(() => ler(CHAVES.catalogo, { conteudos: {}, novidade: null }))
   const [prefs, setPrefs] = useState(() => ({ ...PREFS_PADRAO, ...ler(CHAVES.prefs, {}) }))
+  const [mural, setMural] = useState(MURAL.postIts)
   // Estado de navegação: só na memória da sessão.
   const [biblioteca, setBiblioteca] = useState({ consulta: '', filtros: FILTROS_VAZIOS })
   const [buscaFaq, setBuscaFaq] = useState('')
@@ -45,8 +46,15 @@ export function ProvedorApp({ children }) {
   const valor = {
     sessao, usuario,
     entrar: (email, manter) => { const n = { email: email.trim().toLowerCase() }; gravarSessao(n, manter); setSessao(n) },
-    sair: () => { gravarSessao(null); setSessao(null); setOrigem(null); window.history.replaceState(null, '', '#inicio') },
+    sair: () => { gravarSessao(null); setSessao(null); setMural(MURAL.postIts); setOrigem(null); window.history.replaceState(null, '', '#inicio') },
     conteudos, porId, trilhas, destaques, progresso, prefs, edicoes,
+    mural,
+    publicarNoMural: (campos) => setMural((posts) => [
+      { ...campos, id: `post-${posts.length + 1}`, autor: usuario.nome, comentarios: [] }, ...posts,
+    ]),
+    comentarNoMural: (id, texto) => setMural((posts) => posts.map((post) => post.id === id ? {
+      ...post, comentarios: [...post.comentarios, { id: post.comentarios.length + 1, autor: usuario.nome, texto }],
+    } : post)),
     biblioteca, setBiblioteca, buscaFaq, setBuscaFaq, filtroVideos, setFiltroVideos, origem, setOrigem, aviso, anunciar,
     trilhaDoConteudo: (id) => {
       for (const t of trilhas) {
@@ -81,6 +89,7 @@ export function ProvedorApp({ children }) {
       setProgresso({ ...PROGRESSO_INICIAL })
       setEdicoes({ conteudos: {}, novidade: null })
       setPrefs(PREFS_PADRAO)
+      setMural(MURAL.postIts)
       setBiblioteca({ consulta: '', filtros: FILTROS_VAZIOS })
       setBuscaFaq('')
       setFiltroVideos('todos')

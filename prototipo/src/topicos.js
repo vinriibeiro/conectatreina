@@ -12,7 +12,7 @@ export const TOPICOS = [
     tom: 'vermelho', acao: 'Ver avaliações', relacionados: ['pratica', 'trilhas', 'biblioteca'] },
   { id: 'faq', hash: 'faq', nome: 'Dúvidas frequentes', desc: 'Respostas para o dia a dia da operação', icone: 'faq',
     tom: 'amarelo', acao: 'Ver todas as dúvidas', relacionados: ['biblioteca', 'interacao', 'trilhas'] },
-  { id: 'interacao', hash: 'interacao', nome: 'Interação', desc: 'Calendário, aniversariantes e sugestões', icone: 'interacao',
+  { id: 'interacao', hash: 'interacao', nome: 'Interação', desc: 'Mural da turma, calendário e sugestões', icone: 'interacao',
     tom: 'verde', acao: 'Abrir espaço de interação', relacionados: ['faq', 'pausa', 'trilhas'] },
   { id: 'pausa', hash: 'pausa', nome: 'Pausa para Cuidar', desc: 'Bem-estar e dica da semana', icone: 'pausa',
     tom: 'verde', acao: 'Visitar Pausa para Cuidar', relacionados: ['interacao', 'trilhas'] },

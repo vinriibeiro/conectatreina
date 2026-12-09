@@ -52,7 +52,11 @@ function previsualizar({ conteudos, trilhas, porId, destaques }) {
     pratica: atividades.filter((c) => ['quiz', 'jogo'].includes(ATIVIDADES[c.recurso.atividadeId]?.tipo)).slice(0, 2).map(material),
     provas: atividades.filter((c) => ATIVIDADES[c.recurso.atividadeId]?.tipo === 'prova').slice(0, 2).map(material),
     faq: [['faq', faq.pergunta, 'Pergunta em destaque'], ...materiais([faq.conteudoId])],
-    interacao: [['calendario', 'Calendário de treinamento', 'Eventos e publicações'], ['sugestoes', 'Sugira um tema', 'Espaço de sugestões']],
+    interacao: [
+      ['mural', 'Mural da turma', 'Responda ao desafio com post-its'],
+      ['calendario', 'Calendário de treinamento', 'Eventos e publicações'],
+      ['sugestoes', 'Sugira um tema', 'Espaço de sugestões'],
+    ],
     pausa: [['pausa', dica.titulo, 'Dica da semana']],
   }
 }

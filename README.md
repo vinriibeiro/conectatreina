@@ -16,11 +16,13 @@ O protótipo abre no navegador, no computador ou no celular, sem instalar nada. 
 - **Biblioteca** com busca, que ignora acentos, e filtros por categoria, tema, célula, formato e público.
 - **Vídeos e tutoriais** com player, legenda e transcrição.
 - **Quizzes e jogos**, **Provas e avaliações** (prova simulada).
-- **Interação**: dúvidas frequentes, calendário, aniversariantes, avaliação de treinamento e sugestão de tema.
+- **Interação**: mural da turma com desafio de atendimento, post-its por categoria e comentários, além de dúvidas frequentes, calendário, aniversariantes, avaliação de treinamento e sugestão de tema.
 - **Pausa para Cuidar**: dicas de bem-estar, escolha de humor que não é guardada e dica da semana.
 - **Catálogo e destaques** e **Reiniciar demonstração**, no menu do perfil (canto superior direito).
 
 Nomes, materiais, datas e avaliações são fictícios. O progresso fica salvo só no navegador de quem abre o protótipo.
+
+Para testar o mural, entre no protótipo e abra **Interação → Mural da turma**. O botão **Compartilhar** fornece o link direto para o mural. Post-its e comentários ficam disponíveis durante a sessão de demonstração de cada pessoa.
 
 ## Conteúdo do repositório
 
@@ -28,7 +30,7 @@ Nomes, materiais, datas e avaliações são fictícios. O progresso fica salvo s
 | --- | --- |
 | `docs/index.html` | O protótipo publicado (arquivo único, funciona também com dois cliques) |
 | `prototipo/` | Código-fonte (React + esbuild), dados editáveis e testes. Veja `prototipo/LEIAME.md` |
-| `logo-conectatreina-v2.svg`, `simbolo-conectatreina-v2.svg` | Marca do ConectaTreina |
+| `prototipo/src/midia/conect-treina.png`, `simbolo-conectatreina-v2.svg` | Imagem original da marca e ícone do navegador |
 
 ## Atualizar o protótipo
 

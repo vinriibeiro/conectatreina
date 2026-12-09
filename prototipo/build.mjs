@@ -9,7 +9,7 @@ const raiz = dirname(fileURLToPath(import.meta.url))
 const r = await build({
   entryPoints: [join(raiz, 'src/main.jsx')],
   bundle: true, minify: true, write: false, outdir: 'out', format: 'iife', target: ['es2020'],
-  jsx: 'automatic', loader: { '.svg': 'text', '.js': 'jsx', '.woff2': 'dataurl', '.webp': 'dataurl' }, legalComments: 'none',
+  jsx: 'automatic', loader: { '.svg': 'text', '.js': 'jsx', '.woff2': 'dataurl', '.webp': 'dataurl', '.png': 'dataurl' }, legalComments: 'none',
   define: { 'process.env.NODE_ENV': '"production"' },
 })
 const js = r.outputFiles.find((f) => f.path.endsWith('.js')).text.replace(/<\/script/gi, '<\\/script')

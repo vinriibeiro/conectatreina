@@ -21,7 +21,7 @@ import Catalogo from './telas/Catalogo.jsx'
 import Login from './telas/Login.jsx'
 
 const TELAS_SIMPLES = ['inicio', ...TOPICOS.map((topico) => topico.id), 'catalogo']
-const SECOES_INTERACAO = ['calendario', 'aniversariantes', 'reacao', 'sugestoes']
+const SECOES_INTERACAO = ['mural', 'calendario', 'aniversariantes', 'reacao', 'sugestoes']
 
 function analisar(hash) {
   const h = decodeURIComponent(hash.replace(/^#/, '')) || 'inicio'
@@ -374,7 +374,7 @@ function Portal() {
             <button type="button" className="btn btn-sec" onClick={fecharPainel}>Cancelar</button>
             <button type="button" className="btn btn-pri" data-foco-inicial onClick={() => { reiniciar(); setTopicoExplorado('trilhas'); fecharPainel(); ir('inicio') }}>Reiniciar</button>
           </>}>
-          <p>O progresso fictício volta ao início da demonstração (nenhuma etapa concluída), as alterações do catálogo são desfeitas e as preferências voltam ao padrão.</p>
+          <p>O progresso fictício volta ao início, as alterações do catálogo são desfeitas, o mural volta aos post-its de exemplo e as preferências voltam ao padrão.</p>
         </Dialogo>
       )}
     </div>

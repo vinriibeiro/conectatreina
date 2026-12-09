@@ -405,6 +405,28 @@ export const DESTAQUES = {
   filaEditorial: ['checklist-passagem-turno', 'roteiro-encerramento', 'video-localizar-procedimento'],
 }
 
+export const MURAL = {
+  desafio: 'Atendimento sem número de protocolo',
+  pergunta: 'Uma pessoa quer acompanhar uma solicitação e está sem o número de protocolo. Como você conduziria o atendimento?',
+  categorias: [
+    { id: 'respostas', nome: 'Respostas', cor: 'amarelo', icone: 'interacao' },
+    { id: 'ideias', nome: 'Ideias', cor: 'azul', icone: 'sugestao' },
+    { id: 'duvidas', nome: 'Dúvidas', cor: 'vermelho', icone: 'faq' },
+    { id: 'boas-praticas', nome: 'Boas práticas', cor: 'verde', icone: 'checklist' },
+  ],
+  postIts: [
+    { id: 'exemplo-resposta', categoria: 'respostas', autor: 'Carla Mendes', titulo: 'Entender o que a pessoa precisa',
+      texto: 'Eu começaria perguntando qual é a solicitação e por qual canal ela foi registrada. Em seguida, consultaria o roteiro de atendimento.',
+      comentarios: [{ id: 1, autor: 'Patrícia Lima', texto: 'Uma boa pergunta inicial também ajuda a confirmar o serviço procurado.' }] },
+    { id: 'exemplo-ideia', categoria: 'ideias', autor: 'Diego Alves', titulo: 'Praticar em duplas',
+      texto: 'Uma pessoa faz o papel de solicitante, a outra conduz o atendimento. Na rodada seguinte, a dupla troca de papel.', comentarios: [] },
+    { id: 'exemplo-duvida', categoria: 'duvidas', autor: 'Henrique Sato', titulo: 'E se o registro não aparecer?',
+      texto: 'Em que momento a gente deve encaminhar o caso para outro canal de atendimento?', comentarios: [] },
+    { id: 'exemplo-pratica', categoria: 'boas-praticas', autor: 'Patrícia Lima', titulo: 'Consultar a orientação vigente',
+      texto: 'Antes de indicar um canal, confira o procedimento atualizado na base de conhecimento.', comentarios: [] },
+  ],
+}
+
 // Eventos do calendário
 export const EVENTOS = [
   { id: 'ev-1', data: '2026-12-03', hora: '09:00', titulo: 'Boas-vindas da turma de dezembro', local: 'Sala de treinamento 2', tipo: 'Ambientação' },
