@@ -109,6 +109,7 @@ export const CHAVES = {
   progresso: 'conectatreina:progresso:v2',
   catalogo: 'conectatreina:catalogo:v1',
   prefs: 'conectatreina:preferencias:v1',
+  sessao: 'conectatreina:sessao:v1',
 }
 export function ler(chave, padrao) {
   try {
@@ -121,4 +122,32 @@ export function gravar(chave, valor) {
 }
 export function apagar(chave) {
   try { localStorage.removeItem(chave) } catch { /* armazenamento indisponível */ }
+}
+
+// ---------- Acesso (demonstração: qualquer senha entra; o nome vem do e-mail) ----------
+export const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const MINUSCULAS = new Set(['da', 'de', 'do', 'das', 'dos', 'e'])
+export function perfilDoEmail(email, base) {
+  const local = String(email ?? '').trim().toLowerCase().split('@')[0]
+  const partes = local.split(/[._-]+/).filter((x) => /[a-zà-ú]/i.test(x)).map((x) => x.replace(/\d+/g, '')).filter(Boolean)
+  if (!partes.length) return { ...base, email }
+  const nome = partes.map((x, i) => (i > 0 && MINUSCULAS.has(x) ? x : x[0].toUpperCase() + x.slice(1))).join(' ')
+  const fortes = partes.filter((x) => !MINUSCULAS.has(x))
+  const iniciais = (fortes[0][0] + (fortes.length > 1 ? fortes[fortes.length - 1][0] : '')).toUpperCase()
+  return { ...base, nome, iniciais, email }
+}
+
+// Sessão: "manter conectado" guarda no navegador; sem isso, só até fechar a aba.
+export function lerSessao() {
+  try {
+    const v = localStorage.getItem(CHAVES.sessao) ?? sessionStorage.getItem(CHAVES.sessao)
+    return v ? JSON.parse(v) : null
+  } catch { return null }
+}
+export function gravarSessao(sessao, manter) {
+  try {
+    localStorage.removeItem(CHAVES.sessao); sessionStorage.removeItem(CHAVES.sessao)
+    if (sessao) (manter ? localStorage : sessionStorage).setItem(CHAVES.sessao, JSON.stringify(sessao))
+  } catch { /* armazenamento indisponível */ }
 }

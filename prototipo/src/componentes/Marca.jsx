@@ -21,9 +21,9 @@ export function Simbolo({ tamanho = 40, decorativo = false }) {
 
 const partes = (CONFIG.produto.match(/^(.+?)([A-ZÀ-Ý].*)$/) ?? [null, CONFIG.produto, '']).slice(1)
 
-export function Assinatura({ tamanho = 36, sub = true }) {
+export function Assinatura({ tamanho = 36, sub = true, claro = false }) {
   return (
-    <span className="assinatura">
+    <span className={`assinatura${claro ? ' assinatura-claro' : ''}`}>
       <SimboloSvg tamanho={tamanho} />
       <span className="assinatura-txt">
         <span className="assinatura-nome">{partes[0]}<span>{partes[1]}</span></span>

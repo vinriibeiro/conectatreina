@@ -4,7 +4,7 @@ Protótipo navegável em React, conforme o [PDR](../PDR_ConectaTreina.md).
 
 ## Abrir
 
-Abra `dist/index.html` com dois cliques. É um arquivo único, com React, estilos, dados e marca embutidos, e funciona sem servidor e sem internet. Ele abre no Início com o progresso zerado: nenhuma etapa das trilhas concluída.
+Abra `dist/index.html` com dois cliques. É um arquivo único, com React, estilos, dados e marca embutidos, e funciona sem servidor e sem internet. Ele abre na tela de login, com e-mail e senha de demonstração já preenchidos (qualquer senha entra; o nome exibido vem do e-mail). Depois do login, o Início mostra o botão **Comece por aqui** e os tópicos numa tela só, com o progresso zerado. O e-mail de demonstração fica em `src/telas/Login.jsx`.
 
 ## Editar o conteúdo
 
@@ -15,7 +15,7 @@ Todo o conteúdo está em `src/dados.js`:
 | `CONTEUDOS` | Os materiais. Cada um tem `id`, `titulo`, `descricao`, `categoria`, `tema`, `celula`, `formato`, `publico`, `versao`, `atualizadoEm`, `responsavel` e `recurso`. |
 | `TRILHAS` | As trilhas e suas etapas. As etapas apontam para os conteúdos pelo `conteudoId`. |
 | `ATIVIDADES` | Quiz, jogo, prova e prática. |
-| `DESTAQUES` | Dúvida, Novidade do mês, Espaço interativo e fila editorial do Início. São os textos que ficavam entre colchetes no slide 9. |
+| `DESTAQUES` | Dúvida, Novidade do mês, Espaço interativo e fila editorial (a novidade aparece no Início; tudo aparece no sino de Novidades do cabeçalho). São os textos que ficavam entre colchetes no slide 9. |
 | `FAQS`, `EVENTOS`, `ANIVERSARIANTES` | Conteúdo da tela de Interação. |
 | `CUIDADOS`, `HUMORES`, `DICAS_SEMANAIS`, `PAUTA_BEM_ESTAR` | Conteúdo do Pausa para Cuidar. A dica exibida é a mais recente cuja `semanaInicio` já passou. |
 | `PROGRESSO_INICIAL` | O estado em que a demonstração abre. |

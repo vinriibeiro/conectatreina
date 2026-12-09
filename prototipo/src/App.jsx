@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import Icone from './componentes/Icone.jsx'
 import { Assinatura } from './componentes/Marca.jsx'
 import { Dialogo, IconeFormato, ir } from './componentes/Comuns.jsx'
-import { CONFIG } from './dados.js'
+import { CONFIG, FAQS } from './dados.js'
 import { useApp } from './estado.jsx'
 import { TOPICOS, topicoDaRota } from './topicos.js'
-import { FILTROS_VAZIOS, filtrarConteudos } from './logica.js'
+import { FILTROS_VAZIOS, filtrarConteudos, formatarData } from './logica.js'
 import Inicio from './telas/Inicio.jsx'
 import { MinhasTrilhas, NaoEncontrada, Trilha } from './telas/Trilhas.jsx'
 import Biblioteca from './telas/Biblioteca.jsx'
@@ -15,6 +15,7 @@ import Pratica from './telas/Pratica.jsx'
 import Interacao from './telas/Interacao.jsx'
 import Pausa from './telas/Pausa.jsx'
 import Catalogo from './telas/Catalogo.jsx'
+import Login from './telas/Login.jsx'
 
 const TELAS_SIMPLES = ['inicio', 'trilhas', 'biblioteca', 'videos', 'pratica', 'provas', 'interacao', 'pausa', 'catalogo']
 const SECOES_INTERACAO = ['faq', 'calendario', 'aniversariantes', 'reacao', 'sugestoes']
@@ -55,23 +56,43 @@ function useMenu() {
     document.addEventListener('keydown', tecla)
     return () => { document.removeEventListener('mousedown', fora); document.removeEventListener('keydown', tecla) }
   }, [aberto])
-  return { aberto, setAberto, caixa, botao }
+  // Setas, Home e End percorrem os itens do painel aberto.
+  const navegar = (e) => {
+    const itens = [...(caixa.current?.querySelectorAll('[data-item]') ?? [])]
+    if (!itens.length) return
+    const i = itens.indexOf(document.activeElement)
+    const alvo = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: itens.length - 1 }[e.key]
+    if (alvo === undefined) return
+    e.preventDefault()
+    itens[(alvo + itens.length) % itens.length].focus()
+  }
+  const alternar = (e) => {
+    const abrir = !aberto
+    setAberto(abrir)
+    // Pelo teclado, o foco já entra no primeiro item.
+    if (abrir && e.detail === 0) requestAnimationFrame(() => caixa.current?.querySelector('[data-item]')?.focus())
+  }
+  return { aberto, setAberto, caixa, botao, navegar, alternar }
 }
 
 function MenuTopicos({ atual }) {
-  const { aberto, setAberto, caixa, botao } = useMenu()
+  const { aberto, setAberto, caixa, botao, navegar, alternar } = useMenu()
   return (
-    <div className="topicos-menu" ref={caixa}>
-      <button type="button" className="btn-cab" ref={botao} aria-expanded={aberto} aria-controls="painel-topicos" onClick={() => setAberto(!aberto)}>
+    <div className="topicos-menu" ref={caixa} onKeyDown={aberto ? navegar : undefined}>
+      <button type="button" className="btn-cab" ref={botao} aria-expanded={aberto} aria-controls="painel-topicos" onClick={alternar}>
         <Icone nome="mais" tamanho={20} /><span className="btn-cab-txt">Tópicos</span>
+        <Icone nome="baixo" tamanho={16} className="btn-cab-seta" />
       </button>
       {aberto && (
         <nav className="painel-topicos" id="painel-topicos" aria-label="Tópicos">
-          <a className="painel-topicos-inicio" href="#inicio" onClick={() => setAberto(false)}><Icone nome="inicio" tamanho={18} /> Voltar ao Início</a>
+          <div className="painel-topicos-cab">
+            <p><strong>Tópicos</strong><span>Tudo o que o ConectaTreina oferece</span></p>
+            <a data-item className="painel-topicos-inicio" href="#inicio" onClick={() => setAberto(false)}><Icone nome="inicio" tamanho={16} /> Início</a>
+          </div>
           <ul>
             {TOPICOS.map((t) => (
               <li key={t.id}>
-                <a href={`#${t.hash}`} aria-current={atual === t.id ? 'page' : undefined} onClick={() => setAberto(false)}>
+                <a data-item href={`#${t.hash}`} aria-current={atual === t.id ? 'page' : undefined} onClick={() => setAberto(false)}>
                   <span className="tp-icone" aria-hidden="true"><Icone nome={t.icone} tamanho={20} /></span>
                   <span><strong>{t.nome}</strong><small>{t.desc}</small></span>
                 </a>
@@ -79,6 +100,52 @@ function MenuTopicos({ atual }) {
             ))}
           </ul>
         </nav>
+      )}
+    </div>
+  )
+}
+
+function MenuNovidades() {
+  const { aberto, setAberto, caixa, botao, navegar, alternar } = useMenu()
+  const { destaques, porId } = useApp()
+  const [lidas, setLidas] = useState(false)
+  const nov = destaques.novidade
+  const itens = [
+    { c: porId[nov.conteudoId], rotulo: nov.rotulo, texto: nov.texto },
+    ...destaques.filaEditorial.map((id) => ({ c: porId[id] })),
+  ]
+  const faq = FAQS.find((f) => f.id === destaques.duvida.faqId)
+  const cInt = porId[destaques.interativo.conteudoId]
+  const fechar = () => setAberto(false)
+  return (
+    <div className="novidades-menu" ref={caixa} onKeyDown={aberto ? navegar : undefined}>
+      <button type="button" className="btn-cab btn-cab-icone" ref={botao} aria-expanded={aberto} aria-controls="painel-novidades"
+        aria-label={lidas ? 'Novidades' : `Novidades: ${itens.length} itens novos`} onClick={(e) => { alternar(e); setLidas(true) }}>
+        <Icone nome="sino" tamanho={20} />
+        {!lidas && <span className="ponto-novo" aria-hidden="true">{itens.length}</span>}
+      </button>
+      {aberto && (
+        <div className="painel-novidades" id="painel-novidades" role="region" aria-label="Novidades e destaques">
+          <p className="painel-cab"><strong>Novidades e destaques</strong><span>Atualizado pela Equipe de Treinamento</span></p>
+          <ul>
+            {itens.map(({ c, rotulo, texto }) => (
+              <li key={c.id}>
+                <a data-item href={`#conteudo-${c.id}`} onClick={fechar}>
+                  <IconeFormato formato={c.formato} categoria={c.categoria} />
+                  <span>
+                    {rotulo && <span className="selo selo-destaque">{rotulo}</span>}
+                    <strong>{c.titulo}</strong>
+                    <small>{texto ?? `${c.formato} · versão ${c.versao} · ${formatarData(c.atualizadoEm)}`}</small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="painel-novidades-pe">
+            <a data-item href="#faq" onClick={fechar}><Icone nome="faq" tamanho={18} /><span><small>Dúvida em destaque</small>{faq.pergunta}</span></a>
+            <a data-item href="#reacao" onClick={fechar}><Icone nome="estrela" tamanho={18} /><span><small>Sua opinião</small>Avaliar “{cInt.titulo}”</span></a>
+          </div>
+        </div>
       )}
     </div>
   )
@@ -145,29 +212,34 @@ function BuscaGlobal({ aoFechar }) {
 }
 
 function MenuPerfil({ aoReiniciar }) {
-  const { aberto, setAberto, caixa, botao } = useMenu()
-  const p = CONFIG.perfilDemo
+  const { aberto, setAberto, caixa, botao, navegar, alternar } = useMenu()
+  const { usuario: p, sair } = useApp()
   return (
-    <div className="perfil" ref={caixa}>
-      <button type="button" className="perfil-botao" ref={botao} aria-expanded={aberto} aria-controls="menu-perfil" onClick={() => setAberto(!aberto)}>
+    <div className="perfil" ref={caixa} onKeyDown={aberto ? navegar : undefined}>
+      <button type="button" className="perfil-botao" ref={botao} aria-expanded={aberto} aria-controls="menu-perfil" onClick={alternar}>
         <span className="avatar" aria-hidden="true">{p.iniciais}</span>
-        <span className="perfil-txt"><strong>{p.nome}</strong><small>Perfil de demonstração</small></span>
-        <Icone nome="baixo" tamanho={16} />
+        <span className="perfil-txt"><strong>{p.nome}</strong><small>{p.celula}</small></span>
+        <Icone nome="baixo" tamanho={16} className="btn-cab-seta" />
       </button>
       {aberto && (
         <div className="perfil-menu" id="menu-perfil">
-          <p className="perfil-menu-cab"><strong>{p.nome}</strong><span>{p.papel} · {p.celula}</span></p>
-          <a href="#trilhas" onClick={() => setAberto(false)}><Icone nome="trilhas" /> Minhas trilhas</a>
-          <a href="#pausa" onClick={() => setAberto(false)}><Icone nome="pausa" /> Pausa para Cuidar</a>
-          <a href="#catalogo" onClick={() => setAberto(false)}><Icone nome="equipe" /> Catálogo e destaques <small>Equipe de Treinamento</small></a>
-          <button type="button" onClick={() => { setAberto(false); aoReiniciar() }}><Icone nome="reiniciar" /> Reiniciar demonstração</button>
+          <div className="perfil-menu-cab">
+            <span className="avatar avatar-g" aria-hidden="true">{p.iniciais}</span>
+            <p><strong>{p.nome}</strong><span>{p.email}</span><span>{p.papel} · {p.celula}</span></p>
+          </div>
+          <a data-item href="#trilhas" onClick={() => setAberto(false)}><Icone nome="trilhas" /> Minhas trilhas</a>
+          <a data-item href="#pausa" onClick={() => setAberto(false)}><Icone nome="pausa" /> Pausa para Cuidar</a>
+          <a data-item href="#catalogo" onClick={() => setAberto(false)}><Icone nome="equipe" /> Catálogo e destaques <small>Equipe de Treinamento</small></a>
+          <button data-item type="button" onClick={() => { setAberto(false); aoReiniciar() }}><Icone nome="reiniciar" /> Reiniciar demonstração</button>
+          <hr />
+          <button data-item type="button" className="perfil-sair" onClick={() => { setAberto(false); sair() }}><Icone nome="sair" /> Sair</button>
         </div>
       )}
     </div>
   )
 }
 
-export default function App() {
+function Portal() {
   const ctx = useApp()
   const { origem, setOrigem, aviso, reiniciar } = ctx
   const [rota, setRota] = useState(() => analisar(window.location.hash))
@@ -187,6 +259,11 @@ export default function App() {
     window.addEventListener('hashchange', aoMudar)
     return () => window.removeEventListener('hashchange', aoMudar)
   }, [setOrigem])
+
+  // Ao chegar do login, o foco vai para o título da página.
+  useEffect(() => {
+    if (document.activeElement === document.body) document.getElementById('titulo-pagina')?.focus({ preventScroll: true })
+  }, [])
 
   // Foco e rolagem a cada troca de tela.
   useEffect(() => {
@@ -254,6 +331,7 @@ export default function App() {
               <kbd>{ehMac ? '⌘K' : 'Ctrl K'}</kbd>
             </button>
             <MenuTopicos atual={atual} />
+            <MenuNovidades />
             <MenuPerfil aoReiniciar={abrirReinicio} />
           </div>
         </div>
@@ -289,4 +367,10 @@ export default function App() {
       )}
     </div>
   )
+}
+
+// Sem sessão, a primeira tela é o login; depois dele, o portal.
+export default function App() {
+  const { sessao } = useApp()
+  return sessao ? <Portal /> : <Login />
 }

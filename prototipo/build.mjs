@@ -23,7 +23,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ConectaTreina</title>
-<meta name="claude:search" content="Protótipo navegável de uma biblioteca digital de aprendizagem interna, com trilhas de ambientação e capacitação, catálogo de materiais com busca e filtros, vídeos, quizzes, jogo, prova simulada, espaço de interação e uma página de bem-estar. Visual sóbrio e neutro, Início com blocos de tópicos, menu de tópicos no cabeçalho e sequência de etapas da trilha; vermelho só nas ações principais. Parecido com um portal de treinamento corporativo ou um LMS.">
+<meta name="claude:search" content="Protótipo navegável de uma biblioteca digital de aprendizagem interna, com trilhas de ambientação e capacitação, catálogo de materiais com busca e filtros, vídeos, quizzes, jogo, prova simulada, espaço de interação e uma página de bem-estar. Abre numa tela de login de demonstração; Início numa tela só com painel azul-marinho, botão "Comece por aqui" e blocos de tópicos; menus de tópicos, novidades e perfil no cabeçalho. Paleta azul e vermelho. Parecido com um portal de treinamento corporativo ou um LMS.">
 <meta name="description" content="ConectaTreina · Biblioteca Digital de Aprendizagem · protótipo de demonstração">
 <link rel="icon" href="${favicon}">
 <style>${css}</style>

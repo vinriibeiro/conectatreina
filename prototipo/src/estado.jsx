@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
-import { CONTEUDOS, DESTAQUES, PROGRESSO_INICIAL, TRILHAS } from './dados.js'
-import { CHAVES, FILTROS_VAZIOS, aplicarEdicoes, apagar, estadoTrilha, gravar, isoLocal, ler } from './logica.js'
+import { CONFIG, CONTEUDOS, DESTAQUES, PROGRESSO_INICIAL, TRILHAS } from './dados.js'
+import { CHAVES, FILTROS_VAZIOS, aplicarEdicoes, apagar, estadoTrilha, gravar, gravarSessao, isoLocal, ler, lerSessao, perfilDoEmail } from './logica.js'
 
 const Ctx = createContext(null)
 export const useApp = () => useContext(Ctx)
@@ -8,6 +8,7 @@ export const useApp = () => useContext(Ctx)
 const PREFS_PADRAO = { legendas: true, velocidade: 1 }
 
 export function ProvedorApp({ children }) {
+  const [sessao, setSessao] = useState(lerSessao)
   const [progresso, setProgresso] = useState(() => ({ ...PROGRESSO_INICIAL, ...ler(CHAVES.progresso, {}) }))
   const [edicoes, setEdicoes] = useState(() => ler(CHAVES.catalogo, { conteudos: {}, novidade: null }))
   const [prefs, setPrefs] = useState(() => ({ ...PREFS_PADRAO, ...ler(CHAVES.prefs, {}) }))
@@ -32,7 +33,12 @@ export function ProvedorApp({ children }) {
   const trilhas = useMemo(() => TRILHAS.map((t) => estadoTrilha(t, progresso.concluidas)), [progresso.concluidas])
   const destaques = useMemo(() => ({ ...DESTAQUES, novidade: edicoes.novidade ?? DESTAQUES.novidade }), [edicoes.novidade])
 
+  const usuario = useMemo(() => (sessao ? perfilDoEmail(sessao.email, CONFIG.perfilDemo) : null), [sessao])
+
   const valor = {
+    sessao, usuario,
+    entrar: (email, manter) => { const n = { email: email.trim().toLowerCase() }; gravarSessao(n, manter); setSessao(n) },
+    sair: () => { gravarSessao(null); setSessao(null); setOrigem(null); window.history.replaceState(null, '', '#inicio') },
     conteudos, porId, trilhas, destaques, progresso, prefs, edicoes,
     biblioteca, setBiblioteca, origem, setOrigem, aviso, anunciar,
     trilhaDoConteudo: (id) => {
@@ -64,7 +70,7 @@ export function ProvedorApp({ children }) {
     }),
     definirNovidade: (novidade) => atualizarEdicoes((e) => ({ ...e, novidade })),
     reiniciar: () => {
-      Object.values(CHAVES).forEach(apagar)
+      [CHAVES.progresso, CHAVES.catalogo, CHAVES.prefs].forEach(apagar)
       setProgresso({ ...PROGRESSO_INICIAL })
       setEdicoes({ conteudos: {}, novidade: null })
       setPrefs(PREFS_PADRAO)

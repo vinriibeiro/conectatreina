@@ -4,11 +4,13 @@ Protótipo navegável de uma biblioteca digital de aprendizagem para a Central I
 
 **[Abrir o protótipo](https://vinriibeiro.github.io/conectatreina/)**
 
-O protótipo abre no navegador, no computador ou no celular, sem instalar nada. Ele começa zerado: nenhuma etapa das trilhas vem concluída.
+O protótipo abre no navegador, no computador ou no celular, sem instalar nada. Ele abre numa tela de login com o acesso de demonstração já preenchido (é só clicar em **Entrar**) e começa zerado: nenhuma etapa das trilhas vem concluída.
 
 ## O que dá para ver
 
-- **Início** com a trilha em andamento e os tópicos em blocos.
+- **Login** de demonstração, pronto para virar acesso por usuário.
+- **Início** numa tela só: o botão **Comece por aqui** e os tópicos em blocos.
+- Cabeçalho com menu **Tópicos**, sino de **Novidades** e menu do perfil (com **Sair**).
 - **Minhas trilhas**: Ambientação (4 etapas) e Capacitação Continuada (3 etapas). Concluir uma etapa avança o progresso.
 - **Biblioteca** com busca, que ignora acentos, e filtros por categoria, tema, célula, formato e público.
 - **Vídeos e tutoriais** com player, legenda e transcrição.

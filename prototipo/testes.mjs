@@ -1,7 +1,7 @@
 // Verificações do catálogo e da lógica (PDR, seção 5). Rode com: npm test
 import assert from 'node:assert/strict'
 import { ATIVIDADES, CONTEUDOS, DESTAQUES, DICAS_SEMANAIS, EVENTOS, FAQS, PROGRESSO_INICIAL, TRILHAS } from './src/dados.js'
-import { FILTROS_VAZIOS, aplicarEdicoes, dicaVigente, estadoTrilha, filtrarConteudos, opcoesFaceta } from './src/logica.js'
+import { EMAIL_VALIDO, FILTROS_VAZIOS, aplicarEdicoes, dicaVigente, estadoTrilha, filtrarConteudos, opcoesFaceta, perfilDoEmail } from './src/logica.js'
 
 let n = 0
 const ok = (nome, fn) => { fn(); n++; console.log(`ok  ${nome}`) }
@@ -66,5 +66,16 @@ ok('quiz com 3 perguntas e prova com respostas válidas', () => {
   const q = ATIVIDADES['quiz-localize']; assert.equal(q.perguntas.length, 3)
   for (const x of [...q.perguntas, ...ATIVIDADES['prova-ambientacao'].questoes]) assert.ok(x.certa < x.opcoes.length)
   const j = ATIVIDADES['jogo-etapas']; assert.deepEqual([...j.ordemAcoes].sort(), j.pares.map((_, i) => i))
+})
+ok('login: nome e iniciais saem do e-mail; e-mail inválido é recusado', () => {
+  const base = { nome: 'Lia Moraes', iniciais: 'LM', papel: 'x', celula: 'y' }
+  const a = perfilDoEmail('lia.moraes@centralit.com.br', base)
+  assert.equal(a.nome, 'Lia Moraes'); assert.equal(a.iniciais, 'LM'); assert.equal(a.celula, 'y')
+  const b = perfilDoEmail('joao.da.silva@empresa.com', base)
+  assert.equal(b.nome, 'Joao da Silva'); assert.equal(b.iniciais, 'JS')
+  assert.equal(perfilDoEmail('ana@x.com', base).iniciais, 'A')
+  assert.ok(EMAIL_VALIDO.test('lia.moraes@centralit.com.br'))
+  assert.ok(!EMAIL_VALIDO.test('lia.moraes'))
+  assert.ok(!EMAIL_VALIDO.test('lia@centralit'))
 })
 console.log(`\n${n} verificações passaram.`)
