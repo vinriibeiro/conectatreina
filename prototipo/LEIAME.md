@@ -4,7 +4,7 @@ Protótipo navegável em React, conforme o [PDR](../PDR_ConectaTreina.md).
 
 ## Abrir
 
-Abra `dist/index.html` com dois cliques. É um arquivo único, com React, estilos, dados e marca embutidos, e funciona sem servidor e sem internet. Ele abre na tela de login, com e-mail e senha de demonstração já preenchidos (qualquer senha entra; o nome exibido vem do e-mail). Depois do login, o Início mostra o botão **Comece por aqui** e os tópicos numa tela só, com o progresso zerado. O e-mail de demonstração fica em `src/telas/Login.jsx`.
+Abra `dist/index.html` com dois cliques. É um arquivo único, com React, estilos, dados e marca embutidos, e funciona sem servidor e sem internet. Ele abre na tela de login com as credenciais de demonstração preenchidas. Depois do login, o Início mostra o botão **Começar Ambientação**, o **Guia do Nexo** e os atalhos por tópico. Na primeira visita, as trilhas aparecem com progresso zerado. O e-mail de demonstração fica em `src/telas/Login.jsx`.
 
 ## Editar o conteúdo
 
@@ -22,7 +22,7 @@ Todo o conteúdo está em `src/dados.js`:
 
 Para alterar um título, uma versão ou um destaque, edite `src/dados.js` e gere o arquivo novamente. Todas as telas leem o mesmo item. Durante a apresentação, a tela **Catálogo e destaques** faz a mesma troca ao vivo. Essa troca fica só no navegador, e **Reiniciar demonstração** a desfaz.
 
-Os blocos de tópicos do Início, que também formam o menu **Tópicos** do cabeçalho, ficam em `src/topicos.js`.
+Os tópicos do Início e do cabeçalho, incluindo suas cores e destinos relacionados, ficam em `src/topicos.js`.
 
 ## Gerar e verificar
 

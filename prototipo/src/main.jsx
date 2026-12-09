@@ -3,6 +3,7 @@ import { ProvedorApp } from './estado.jsx'
 import App from './App.jsx'
 import './fonte.css'
 import './estilos.css'
+import './acolhimento.css'
 
 createRoot(document.getElementById('raiz')).render(
   <ProvedorApp><App /></ProvedorApp>,

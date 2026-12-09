@@ -63,6 +63,14 @@ export default function Icone({ nome, tamanho = 20, className, titulo }) {
   )
 }
 
+export function IconeTopico({ topico, tamanho = 22 }) {
+  return (
+    <span className="icone-topico" data-icone={topico.icone} aria-hidden="true">
+      <Icone nome={topico.icone} tamanho={tamanho} />
+    </span>
+  )
+}
+
 export const ICONE_FORMATO = {
   Guia: 'documento', PDF: 'pdf', 'Apresentação': 'apresentacao', Roteiro: 'roteiro', FAQ: 'faq',
   'Documento de consulta': 'checklist', 'Vídeo': 'video', Quiz: 'pratica', Jogo: 'jogo', Prova: 'prova', 'Prática': 'checklist',

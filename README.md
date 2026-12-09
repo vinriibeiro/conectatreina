@@ -9,7 +9,8 @@ O protótipo abre no navegador, no computador ou no celular, sem instalar nada. 
 ## O que dá para ver
 
 - **Login** de demonstração, pronto para virar acesso por usuário.
-- **Início** numa tela só: o botão **Comece por aqui** e os tópicos em blocos.
+- **Início** com boas-vindas, **Começar Ambientação**, etapas clicáveis e atalhos que mudam conforme o tópico selecionado.
+- **Guia do Nexo**, na abertura e no menu do perfil, para começar uma trilha, buscar materiais ou praticar.
 - Cabeçalho com menu **Tópicos**, sino de **Novidades** e menu do perfil (com **Sair**).
 - **Minhas trilhas**: Ambientação (4 etapas) e Capacitação Continuada (3 etapas). Concluir uma etapa avança o progresso.
 - **Biblioteca** com busca, que ignora acentos, e filtros por categoria, tema, célula, formato e público.

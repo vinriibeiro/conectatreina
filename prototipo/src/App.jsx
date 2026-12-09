@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import Icone from './componentes/Icone.jsx'
+import Icone, { IconeTopico } from './componentes/Icone.jsx'
 import { Assinatura } from './componentes/Marca.jsx'
 import { Dialogo, IconeFormato, ir } from './componentes/Comuns.jsx'
+import { GuiaNexo } from './componentes/Nexo.jsx'
+import { TopicosRelacionados } from './componentes/Topicos.jsx'
 import { CONFIG, FAQS } from './dados.js'
 import { useApp } from './estado.jsx'
 import { TOPICOS, topicoDaRota } from './topicos.js'
@@ -61,7 +63,7 @@ function useMenu() {
     const itens = [...(caixa.current?.querySelectorAll('[data-item]') ?? [])]
     if (!itens.length) return
     const i = itens.indexOf(document.activeElement)
-    const alvo = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: itens.length - 1 }[e.key]
+    const alvo = { ArrowDown: i + 1, ArrowUp: i < 0 ? itens.length - 1 : i - 1, Home: 0, End: itens.length - 1 }[e.key]
     if (alvo === undefined) return
     e.preventDefault()
     itens[(alvo + itens.length) % itens.length].focus()
@@ -79,7 +81,7 @@ function MenuTopicos({ atual }) {
   const { aberto, setAberto, caixa, botao, navegar, alternar } = useMenu()
   return (
     <div className="topicos-menu" ref={caixa} onKeyDown={aberto ? navegar : undefined}>
-      <button type="button" className="btn-cab" ref={botao} aria-expanded={aberto} aria-controls="painel-topicos" onClick={alternar}>
+      <button type="button" className="btn-cab" ref={botao} aria-label="Tópicos" aria-expanded={aberto} aria-controls="painel-topicos" onClick={alternar}>
         <Icone nome="mais" tamanho={20} /><span className="btn-cab-txt">Tópicos</span>
         <Icone nome="baixo" tamanho={16} className="btn-cab-seta" />
       </button>
@@ -92,8 +94,8 @@ function MenuTopicos({ atual }) {
           <ul>
             {TOPICOS.map((t) => (
               <li key={t.id}>
-                <a data-item href={`#${t.hash}`} aria-current={atual === t.id ? 'page' : undefined} onClick={() => setAberto(false)}>
-                  <span className="tp-icone" aria-hidden="true"><Icone nome={t.icone} tamanho={20} /></span>
+                <a data-item data-tom={t.tom} href={`#${t.hash}`} aria-current={atual === t.id ? 'page' : undefined} onClick={() => setAberto(false)}>
+                  <IconeTopico topico={t} tamanho={20} />
                   <span><strong>{t.nome}</strong><small>{t.desc}</small></span>
                 </a>
               </li>
@@ -211,12 +213,12 @@ function BuscaGlobal({ aoFechar }) {
   )
 }
 
-function MenuPerfil({ aoReiniciar }) {
+function MenuPerfil({ aoReiniciar, aoAbrirGuia }) {
   const { aberto, setAberto, caixa, botao, navegar, alternar } = useMenu()
   const { usuario: p, sair } = useApp()
   return (
     <div className="perfil" ref={caixa} onKeyDown={aberto ? navegar : undefined}>
-      <button type="button" className="perfil-botao" ref={botao} aria-expanded={aberto} aria-controls="menu-perfil" onClick={alternar}>
+      <button type="button" className="perfil-botao" ref={botao} aria-label={`Menu do perfil de ${p.nome}`} aria-expanded={aberto} aria-controls="menu-perfil" onClick={alternar}>
         <span className="avatar" aria-hidden="true">{p.iniciais}</span>
         <span className="perfil-txt"><strong>{p.nome}</strong><small>{p.celula}</small></span>
         <Icone nome="baixo" tamanho={16} className="btn-cab-seta" />
@@ -229,6 +231,11 @@ function MenuPerfil({ aoReiniciar }) {
           </div>
           <a data-item href="#trilhas" onClick={() => setAberto(false)}><Icone nome="trilhas" /> Minhas trilhas</a>
           <a data-item href="#pausa" onClick={() => setAberto(false)}><Icone nome="pausa" /> Pausa para Cuidar</a>
+          <button data-item type="button" aria-haspopup="dialog" onClick={() => {
+            setAberto(false)
+            botao.current?.focus()
+            aoAbrirGuia()
+          }}><Icone nome="faq" /> Guia do Nexo</button>
           <a data-item href="#catalogo" onClick={() => setAberto(false)}><Icone nome="equipe" /> Catálogo e destaques <small>Equipe de Treinamento</small></a>
           <button data-item type="button" onClick={() => { setAberto(false); aoReiniciar() }}><Icone nome="reiniciar" /> Reiniciar demonstração</button>
           <hr />
@@ -243,11 +250,10 @@ function Portal() {
   const ctx = useApp()
   const { origem, setOrigem, aviso, reiniciar } = ctx
   const [rota, setRota] = useState(() => analisar(window.location.hash))
-  const [busca, setBusca] = useState(false)
-  const [confirmarReinicio, setConfirmarReinicio] = useState(false)
+  const [painel, setPainel] = useState(null)
+  const [topicoExplorado, setTopicoExplorado] = useState('trilhas')
   const [toast, setToast] = useState('')
   const primeira = useRef(true)
-  const botaoBusca = useRef(null)
 
   useEffect(() => {
     const aoMudar = () => {
@@ -285,7 +291,7 @@ function Portal() {
   // Ctrl+K / ⌘K abre a busca de qualquer tela.
   useEffect(() => {
     const tecla = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setBusca(true) }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPainel('busca') }
     }
     document.addEventListener('keydown', tecla)
     return () => document.removeEventListener('keydown', tecla)
@@ -300,11 +306,13 @@ function Portal() {
 
   const atual = topicoDaRota(rota, origem)
   const itensCaminho = caminho(rota, ctx)
-  const abrirReinicio = () => setConfirmarReinicio(true)
+  const abrirReinicio = () => setPainel('reinicio')
+  const abrirGuia = () => setPainel('guia')
+  const fecharPainel = () => setPainel(null)
 
   let tela
   switch (rota.tela) {
-    case 'inicio': tela = <Inicio />; break
+    case 'inicio': tela = <Inicio aoAbrirGuia={abrirGuia} topicoSelecionado={topicoExplorado} aoSelecionarTopico={setTopicoExplorado} />; break
     case 'trilhas': tela = <MinhasTrilhas />; break
     case 'trilha': tela = <Trilha id={rota.id} />; break
     case 'biblioteca': tela = <Biblioteca />; break
@@ -326,13 +334,13 @@ function Portal() {
             <Assinatura tamanho={34} />
           </a>
           <div className="cab-acoes">
-            <button type="button" className="topo-busca" ref={botaoBusca} onClick={() => setBusca(true)} aria-keyshortcuts="Control+K Meta+K" aria-label="Buscar materiais, temas ou palavras">
+            <button type="button" className="topo-busca" onClick={() => setPainel('busca')} aria-keyshortcuts="Control+K Meta+K" aria-label="Buscar materiais, temas ou palavras">
               <Icone nome="busca" /><span className="topo-busca-txt">Buscar materiais, temas ou palavras…</span>
               <kbd>{ehMac ? '⌘K' : 'Ctrl K'}</kbd>
             </button>
             <MenuTopicos atual={atual} />
             <MenuNovidades />
-            <MenuPerfil aoReiniciar={abrirReinicio} />
+            <MenuPerfil aoReiniciar={abrirReinicio} aoAbrirGuia={abrirGuia} />
           </div>
         </div>
       </header>
@@ -350,17 +358,19 @@ function Portal() {
           </nav>
         )}
         {tela}
+        <TopicosRelacionados atual={atual} />
       </main>
 
       <div className="sr-only" aria-live="polite" role="status">{aviso}</div>
       {toast && <div className="toast" aria-hidden="true"><Icone nome="check" /> {toast}</div>}
 
-      {busca && <BuscaGlobal aoFechar={() => setBusca(false)} />}
-      {confirmarReinicio && (
-        <Dialogo titulo="Reiniciar demonstração?" aoFechar={() => setConfirmarReinicio(false)}
+      {painel === 'busca' && <BuscaGlobal aoFechar={fecharPainel} />}
+      {painel === 'guia' && <GuiaNexo aoFechar={fecharPainel} aoBuscar={() => setPainel('busca')} />}
+      {painel === 'reinicio' && (
+        <Dialogo titulo="Reiniciar demonstração?" aoFechar={fecharPainel}
           acoes={<>
-            <button type="button" className="btn btn-sec" onClick={() => setConfirmarReinicio(false)}>Cancelar</button>
-            <button type="button" className="btn btn-pri" data-foco-inicial onClick={() => { reiniciar(); setConfirmarReinicio(false); ir('inicio') }}>Reiniciar</button>
+            <button type="button" className="btn btn-sec" onClick={fecharPainel}>Cancelar</button>
+            <button type="button" className="btn btn-pri" data-foco-inicial onClick={() => { reiniciar(); setTopicoExplorado('trilhas'); fecharPainel(); ir('inicio') }}>Reiniciar</button>
           </>}>
           <p>O progresso fictício volta ao início da demonstração (nenhuma etapa concluída), as alterações do catálogo são desfeitas e as preferências voltam ao padrão.</p>
         </Dialogo>
