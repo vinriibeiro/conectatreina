@@ -7,7 +7,7 @@ export const CONFIG = {
   produto: 'ConectaTreina',
   subtitulo: 'Biblioteca Digital de Aprendizagem',
   rodape: 'Material de uso interno do contrato 11/2023 · Equipe de Treinamento',
-  perfilDemo: { nome: 'Lia Moraes', iniciais: 'LM', papel: 'Colaboradora em Ambientação', celula: 'Atendimento N1' },
+  perfilDemo: { nome: 'Marina Azevedo', iniciais: 'MA', email: 'marina.azevedo@centralit.com.br', papel: 'Colaboradora em Ambientação', celula: 'Atendimento N1' },
   trilhaPrioritaria: 'ambientacao',
 }
 

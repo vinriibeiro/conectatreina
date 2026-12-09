@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import Icone from '../componentes/Icone.jsx'
 import { Assinatura } from '../componentes/Marca.jsx'
-import { Nexo } from '../componentes/Nexo.jsx'
+import { Lia } from '../componentes/Lia.jsx'
 import { CONFIG } from '../dados.js'
 import { useApp } from '../estado.jsx'
 import { EMAIL_VALIDO } from '../logica.js'
 
 // Demonstração: o acesso já vem preenchido. Na versão final, cada pessoa entra com o próprio usuário.
-const EMAIL_DEMO = 'lia.moraes@centralit.com.br'
 const SENHA_DEMO = 'demonstracao'
 
 const DESTAQUES_LOGIN = [
@@ -18,7 +17,7 @@ const DESTAQUES_LOGIN = [
 
 export default function Login() {
   const { entrar } = useApp()
-  const [email, setEmail] = useState(EMAIL_DEMO)
+  const [email, setEmail] = useState(CONFIG.perfilDemo.email)
   const [senha, setSenha] = useState(SENHA_DEMO)
   const [ver, setVer] = useState(false)
   const [manter, setManter] = useState(true)
@@ -48,7 +47,7 @@ export default function Login() {
         <div className="login-arte-meio">
           <div className="login-recepcao">
             <h2>Aprenda no seu ritmo desde o primeiro dia.</h2>
-            <Nexo className="nexo-saudando" />
+            <Lia className="mascote-saudando" />
           </div>
           <ul>
             {DESTAQUES_LOGIN.map((d) => (

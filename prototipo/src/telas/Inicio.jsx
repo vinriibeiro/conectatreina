@@ -1,5 +1,5 @@
 import Icone from '../componentes/Icone.jsx'
-import { Nexo } from '../componentes/Nexo.jsx'
+import { Lia } from '../componentes/Lia.jsx'
 import { ExplorarTopicos } from '../componentes/Topicos.jsx'
 import { ir } from '../componentes/Comuns.jsx'
 import { useApp } from '../estado.jsx'
@@ -35,9 +35,9 @@ function Abertura({ aoAbrirGuia }) {
             <Icone nome="direita" tamanho={14} />
           </a>
         </div>
-        <button type="button" className="abertura-nexo" aria-label="Abrir guia do Nexo" aria-haspopup="dialog" onClick={aoAbrirGuia}>
-          <Nexo className="nexo-saudando" />
-          <span className="abertura-nexo-acao"><span>Guia do <strong>Nexo</strong></span><Icone nome="direita" tamanho={15} /></span>
+        <button type="button" className="abertura-mascote" aria-label="Abrir guia da Lia" aria-haspopup="dialog" onClick={aoAbrirGuia}>
+          <Lia className="mascote-saudando" />
+          <span className="abertura-mascote-acao"><span>Guia da <strong>Lia</strong></span><Icone nome="direita" tamanho={15} /></span>
         </button>
       </section>
 

@@ -33,7 +33,12 @@ export function ProvedorApp({ children }) {
   const trilhas = useMemo(() => TRILHAS.map((t) => estadoTrilha(t, progresso.concluidas)), [progresso.concluidas])
   const destaques = useMemo(() => ({ ...DESTAQUES, novidade: edicoes.novidade ?? DESTAQUES.novidade }), [edicoes.novidade])
 
-  const usuario = useMemo(() => (sessao ? perfilDoEmail(sessao.email, CONFIG.perfilDemo) : null), [sessao])
+  const usuario = useMemo(() => {
+    if (!sessao) return null
+    // A sessão da antiga conta de demonstração continua válida com o novo nome.
+    const email = sessao.email === 'lia.moraes@centralit.com.br' ? CONFIG.perfilDemo.email : sessao.email
+    return perfilDoEmail(email, CONFIG.perfilDemo)
+  }, [sessao])
 
   const valor = {
     sessao, usuario,

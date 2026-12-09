@@ -23,7 +23,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ConectaTreina</title>
-<meta name="description" content="ConectaTreina · Explore trilhas, materiais e atividades com o Nexo, seu guia na biblioteca digital de aprendizagem da Central IT.">
+<meta name="description" content="ConectaTreina · Explore trilhas, materiais e atividades com a Lia, sua guia na biblioteca digital de aprendizagem da Central IT.">
 <link rel="icon" href="${favicon}">
 <style>${css}</style>
 </head>

@@ -4,7 +4,7 @@ Protótipo navegável em React, conforme o [PDR](../PDR_ConectaTreina.md).
 
 ## Abrir
 
-Abra `dist/index.html` com dois cliques. É um arquivo único, com React, estilos, dados e marca embutidos, e funciona sem servidor e sem internet. Ele abre na tela de login com as credenciais de demonstração preenchidas. Depois do login, o Início mostra o botão **Começar Ambientação**, o **Guia do Nexo** e os atalhos por tópico. Na primeira visita, as trilhas aparecem com progresso zerado. O e-mail de demonstração fica em `src/telas/Login.jsx`.
+Abra `dist/index.html` com dois cliques. É um arquivo único, com React, estilos, dados e marca embutidos, e funciona sem servidor e sem internet. Ele abre na tela de login com as credenciais de demonstração preenchidas. Depois do login, o Início mostra o botão **Começar Ambientação**, o **Guia da Lia** e os atalhos por tópico. Na primeira visita, as trilhas aparecem com progresso zerado. O e-mail de demonstração fica em `CONFIG.perfilDemo`, em `src/dados.js`.
 
 ## Editar o conteúdo
 

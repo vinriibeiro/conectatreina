@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Icone, { IconeTopico } from './componentes/Icone.jsx'
 import { Assinatura } from './componentes/Marca.jsx'
 import { Dialogo, IconeFormato, ir } from './componentes/Comuns.jsx'
-import { GuiaNexo } from './componentes/Nexo.jsx'
+import { GuiaLia } from './componentes/Lia.jsx'
 import { TopicosRelacionados } from './componentes/Topicos.jsx'
 import { CONFIG, FAQS } from './dados.js'
 import { useApp } from './estado.jsx'
@@ -235,7 +235,7 @@ function MenuPerfil({ aoReiniciar, aoAbrirGuia }) {
             setAberto(false)
             botao.current?.focus()
             aoAbrirGuia()
-          }}><Icone nome="faq" /> Guia do Nexo</button>
+          }}><Icone nome="faq" /> Guia da Lia</button>
           <a data-item href="#catalogo" onClick={() => setAberto(false)}><Icone nome="equipe" /> Catálogo e destaques <small>Equipe de Treinamento</small></a>
           <button data-item type="button" onClick={() => { setAberto(false); aoReiniciar() }}><Icone nome="reiniciar" /> Reiniciar demonstração</button>
           <hr />
@@ -365,7 +365,7 @@ function Portal() {
       {toast && <div className="toast" aria-hidden="true"><Icone nome="check" /> {toast}</div>}
 
       {painel === 'busca' && <BuscaGlobal aoFechar={fecharPainel} />}
-      {painel === 'guia' && <GuiaNexo aoFechar={fecharPainel} aoBuscar={() => setPainel('busca')} />}
+      {painel === 'guia' && <GuiaLia aoFechar={fecharPainel} aoBuscar={() => setPainel('busca')} />}
       {painel === 'reinicio' && (
         <Dialogo titulo="Reiniciar demonstração?" aoFechar={fecharPainel}
           acoes={<>
