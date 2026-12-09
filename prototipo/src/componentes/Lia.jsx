@@ -1,10 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Icone from './Icone.jsx'
 import { Dialogo } from './Comuns.jsx'
 import { useApp } from '../estado.jsx'
 import retratoLia from '../midia/lia.webp'
+import acenoLia from '../midia/lia-aceno.webp'
+import repousoLia from '../midia/lia-repouso.webp'
 
-export function Lia({ className = '', cenario = true }) {
+const CHAVE_ACENO = 'conectatreina:lia-aceno:v1'
+let acenoVistoNoDocumento = false
+
+export function Lia({ className = '', cenario = true, acenar = false }) {
+  const [animar] = useState(() => {
+    if (!acenar || acenoVistoNoDocumento || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return false
+    try { return sessionStorage.getItem(CHAVE_ACENO) !== '1' } catch { return true }
+  })
+
+  useEffect(() => {
+    if (!animar) return
+    acenoVistoNoDocumento = true
+    try { sessionStorage.setItem(CHAVE_ACENO, '1') } catch { /* Usa o estado deste documento. */ }
+  }, [animar])
+
   return (
     <span className={`mascote ${className}`} aria-hidden="true">
       {cenario && (
@@ -16,7 +32,10 @@ export function Lia({ className = '', cenario = true }) {
           <circle cx="51" cy="185" r="5" fill="#F4C442" />
         </svg>
       )}
-      <img src={retratoLia} alt="" draggable="false" />
+      <picture>
+        {animar && <source media="(prefers-reduced-motion: no-preference)" srcSet={acenoLia} />}
+        <img src={acenar ? repousoLia : retratoLia} alt="" draggable="false" />
+      </picture>
     </span>
   )
 }

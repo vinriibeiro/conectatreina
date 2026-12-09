@@ -36,7 +36,7 @@ function Abertura({ aoAbrirGuia }) {
           </a>
         </div>
         <button type="button" className="abertura-mascote" aria-label="Abrir guia da Lia" aria-haspopup="dialog" onClick={aoAbrirGuia}>
-          <Lia className="mascote-saudando" />
+          <Lia acenar />
           <span className="abertura-mascote-acao"><span>Guia da <strong>Lia</strong></span><Icone nome="direita" tamanho={15} /></span>
         </button>
       </section>
