@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Icone from '../componentes/Icone.jsx'
 import { Assinatura } from '../componentes/Marca.jsx'
-import { Lia } from '../componentes/Lia.jsx'
+import { ControleMovimentoLia, Lia } from '../componentes/Lia.jsx'
 import { CONFIG } from '../dados.js'
 import { useApp } from '../estado.jsx'
 import { EMAIL_VALIDO } from '../logica.js'
@@ -47,7 +47,10 @@ export default function Login() {
         <div className="login-arte-meio">
           <div className="login-recepcao">
             <h2>Aprenda no seu ritmo desde o primeiro dia.</h2>
-            <Lia className="mascote-saudando" />
+            <div className="login-lia">
+              <Lia movimento="recepcao" />
+              <ControleMovimentoLia descricao="animação" />
+            </div>
           </div>
           <ul>
             {DESTAQUES_LOGIN.map((d) => (
@@ -62,7 +65,6 @@ export default function Login() {
       </aside>
 
       <main className="login-lado">
-        <div className="login-marca-movel"><Assinatura tamanho={36} /></div>
         <form className="login-form" onSubmit={enviar} noValidate aria-labelledby="login-titulo">
           <h1 id="login-titulo">Boas-vindas ao {CONFIG.produto}</h1>
           <p className="login-sub">Entre para começar a Ambientação ou retomar suas atividades.</p>

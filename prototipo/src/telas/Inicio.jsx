@@ -1,15 +1,14 @@
 import Icone from '../componentes/Icone.jsx'
-import { Lia } from '../componentes/Lia.jsx'
+import { ControleMovimentoLia, Lia } from '../componentes/Lia.jsx'
 import { ExplorarTopicos } from '../componentes/Topicos.jsx'
 import { ir } from '../componentes/Comuns.jsx'
 import { useApp } from '../estado.jsx'
 
 function Abertura({ aoAbrirGuia }) {
-  const { usuario, trilhas, destaques, selecionarEtapa, prefs, definirPref } = useApp()
+  const { usuario, trilhas, destaques, selecionarEtapa } = useApp()
   const trilha = trilhas.find((t) => !t.completa) ?? trilhas[0]
   const inicio = trilha === trilhas[0] && trilha.feitas === 0
   const novidade = destaques.novidade
-  const rotuloAceno = prefs.acenoPausado ? 'Retomar aceno da Lia' : 'Pausar aceno da Lia'
   const abrir = (etapa) => {
     selecionarEtapa(trilha.id, etapa.id)
     ir(`trilha-${trilha.id}`)
@@ -38,13 +37,10 @@ function Abertura({ aoAbrirGuia }) {
         </div>
         <div className="abertura-mascote-area">
           <button type="button" className="abertura-mascote" aria-label="Abrir guia da Lia" aria-haspopup="dialog" onClick={aoAbrirGuia}>
-            <Lia acenar pausado={prefs.acenoPausado} />
+            <Lia movimento="aceno" />
             <span className="abertura-mascote-acao"><span>Guia da <strong>Lia</strong></span><Icone nome="direita" tamanho={15} /></span>
           </button>
-          <button type="button" className="abertura-mascote-pausa" aria-label={rotuloAceno} title={rotuloAceno}
-            onClick={() => definirPref('acenoPausado', !prefs.acenoPausado)}>
-            <Icone nome={prefs.acenoPausado ? 'play' : 'pause'} tamanho={16} />
-          </button>
+          <ControleMovimentoLia descricao="aceno" />
         </div>
       </section>
 

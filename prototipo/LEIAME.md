@@ -34,4 +34,4 @@ npm run build   # gera dist/index.html
 
 ## O que fica guardado no navegador
 
-Ficam guardados só o progresso fictício (etapas concluídas e vídeos vistos), as edições feitas no catálogo, as preferências do player e a escolha de pausar o aceno da Lia. A escolha de humor do Pausa para Cuidar existe apenas enquanto aquela tela está aberta. Ela não vai para o armazenamento, para o endereço da página nem para a rede.
+Ficam guardados só o progresso fictício (etapas concluídas e vídeos vistos), as edições feitas no catálogo, as preferências do player e a escolha de pausar as animações da Lia. A escolha de humor do Pausa para Cuidar existe apenas enquanto aquela tela está aberta. Ela não vai para o armazenamento, para o endereço da página nem para a rede.

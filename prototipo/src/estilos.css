@@ -228,7 +228,6 @@ button.parada-botao:hover { background: var(--azul-suave); }
 .login-arte li small { display: block; font-size: 14px; color: #514B43; line-height: 1.45; }
 .login-arte-pe { margin: 0; font-size: 13px; color: #65594B; }
 .login-lado { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; }
-.login-marca-movel { display: none; }
 .login-form { display: flex; flex-direction: column; gap: 16px; width: min(420px, 100%); }
 .login-form h1 { font-size: clamp(26px, 2.2vw, 30px); color: var(--azul-noite); }
 .login-sub { margin: -8px 0 4px; color: var(--texto-2); font-size: 15px; }
@@ -677,9 +676,12 @@ tr.editando td { background: var(--fundo); }
   .topo-busca { width: 260px; }
 }
 @media (max-width: 1000px) {
-  .login { grid-template-columns: minmax(0, 1fr); }
-  .login-arte { display: none; }
-  .login-marca-movel { display: block; }
+  .login { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .login-arte {
+    flex-direction: row; align-items: center; gap: 12px; padding: 10px clamp(24px, 5vw, 48px);
+    border-right: 0; border-bottom: 1px solid #E5DBCB;
+  }
+  .login-arte h2, .login-arte ul, .login-arte-pe { display: none; }
   .cont-corpo, .trilha-corpo { grid-template-columns: minmax(0, 1fr); }
   .cont-meta, .trilha-seq { position: static; }
   .cont-meta .metadados { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); column-gap: 20px; }

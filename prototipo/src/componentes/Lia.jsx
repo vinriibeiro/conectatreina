@@ -5,8 +5,17 @@ import { useApp } from '../estado.jsx'
 import retratoLia from '../midia/lia.webp'
 import acenoLia from '../midia/lia-aceno.webp'
 import repousoLia from '../midia/lia-repouso.webp'
+import recepcaoLia from '../midia/lia-login.webp'
+import repousoRecepcaoLia from '../midia/lia-login-repouso.webp'
 
-export function Lia({ className = '', cenario = true, acenar = false, pausado = false }) {
+const MOVIMENTOS = {
+  aceno: { animacao: acenoLia, repouso: repousoLia },
+  recepcao: { animacao: recepcaoLia, repouso: repousoRecepcaoLia },
+}
+
+export function Lia({ className = '', cenario = true, movimento }) {
+  const { prefs } = useApp()
+  const midia = MOVIMENTOS[movimento]
   return (
     <span className={`mascote ${className}`} aria-hidden="true">
       {cenario && (
@@ -19,10 +28,22 @@ export function Lia({ className = '', cenario = true, acenar = false, pausado = 
         </svg>
       )}
       <picture>
-        {acenar && !pausado && <source media="(prefers-reduced-motion: no-preference)" srcSet={acenoLia} />}
-        <img src={acenar ? repousoLia : retratoLia} alt="" draggable="false" />
+        {midia && !prefs.acenoPausado && <source media="(prefers-reduced-motion: no-preference)" srcSet={midia.animacao} />}
+        <img src={midia?.repouso ?? retratoLia} alt="" draggable="false" />
       </picture>
     </span>
+  )
+}
+
+export function ControleMovimentoLia({ descricao }) {
+  const { prefs, definirPref } = useApp()
+  const pausado = prefs.acenoPausado
+  const rotulo = `${pausado ? 'Retomar' : 'Pausar'} ${descricao} da Lia`
+  return (
+    <button type="button" className="mascote-pausa" aria-label={rotulo} title={rotulo}
+      onClick={() => definirPref('acenoPausado', !pausado)}>
+      <Icone nome={pausado ? 'play' : 'pause'} tamanho={16} />
+    </button>
   )
 }
 
