@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Icone from './Icone.jsx'
 import { Dialogo } from './Comuns.jsx'
 import { useApp } from '../estado.jsx'
@@ -7,17 +7,39 @@ import acenoLia from '../midia/lia-aceno.webp'
 import repousoLia from '../midia/lia-repouso.webp'
 import recepcaoLia from '../midia/lia-login.webp'
 import repousoRecepcaoLia from '../midia/lia-login-repouso.webp'
+import interacaoLia from '../midia/lia-interacao.webp'
+import repousoInteracaoLia from '../midia/lia-interacao-repouso.webp'
 
 const MOVIMENTOS = {
   aceno: { animacao: acenoLia, repouso: repousoLia },
   recepcao: { animacao: recepcaoLia, repouso: repousoRecepcaoLia },
+  interacao: { repouso: repousoInteracaoLia },
 }
 
-export function Lia({ className = '', cenario = true, movimento }) {
+let arquivoInteracao
+
+export function Lia({ cenario = true, movimento }) {
   const { prefs } = useApp()
   const midia = MOVIMENTOS[movimento]
+  const [urlInteracao, setUrlInteracao] = useState(null)
+  const interacaoAtiva = movimento === 'interacao' && !prefs.acenoPausado
+
+  useEffect(() => {
+    if (!interacaoAtiva) {
+      setUrlInteracao(null)
+      return
+    }
+    // Um novo endereço reinicia a animação mesmo quando o navegador guarda a pose final.
+    const base64 = interacaoLia.slice(interacaoLia.indexOf(',') + 1)
+    arquivoInteracao ??= new Blob([Uint8Array.from(atob(base64), (byte) => byte.charCodeAt(0))], { type: 'image/webp' })
+    const url = URL.createObjectURL(arquivoInteracao)
+    setUrlInteracao(url)
+    return () => URL.revokeObjectURL(url)
+  }, [interacaoAtiva])
+
+  const animacao = movimento === 'interacao' ? urlInteracao : midia?.animacao
   return (
-    <span className={`mascote ${className}`} aria-hidden="true">
+    <span className="mascote" aria-hidden="true">
       {cenario && (
         <svg className="mascote-cenario" viewBox="0 0 238 238" fill="none" focusable="false">
           <path d="M21 136C6 97 51 51 101 41c33-6 45-29 82-13 37 16 16 48 33 75 24 38 8 78-24 97-33 19-75 18-117 1-40-16-45-42-54-65Z" fill="#F4E8D6" />
@@ -28,7 +50,7 @@ export function Lia({ className = '', cenario = true, movimento }) {
         </svg>
       )}
       <picture>
-        {midia && !prefs.acenoPausado && <source media="(prefers-reduced-motion: no-preference)" srcSet={midia.animacao} />}
+        {animacao && !prefs.acenoPausado && <source media="(prefers-reduced-motion: no-preference)" srcSet={animacao} />}
         <img src={midia?.repouso ?? retratoLia} alt="" draggable="false" />
       </picture>
     </span>
@@ -88,7 +110,10 @@ export function GuiaLia({ aoFechar, aoBuscar }) {
     <Dialogo titulo="Guia da Lia" aoFechar={aoFechar}
       acoes={<button type="button" className="btn btn-sec" onClick={aoFechar}>Fechar</button>}>
       <div className="guia-mascote-intro">
-        <Lia key={escolha} cenario={false} className="mascote-saudando" />
+        <div className="guia-mascote-figura">
+          <Lia cenario={false} movimento="interacao" />
+          <ControleMovimentoLia descricao="apresentação" />
+        </div>
         <p>Oi, eu sou a <strong>Lia</strong>! Vou te ajudar a encontrar o que você precisa no ConectaTreina. O que você quer fazer agora?</p>
       </div>
       <div className="guia-mascote-escolhas" role="group" aria-label="Escolha o que quer fazer">

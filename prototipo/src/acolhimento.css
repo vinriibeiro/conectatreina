@@ -105,11 +105,10 @@
 }
 .mascote-pausa:hover { background: #F5E9D8; border-color: #B88A60; }
 .abertura-mascote-area .mascote-pausa { bottom: 38px; }
-.mascote-saudando img { transform-origin: center 90%; animation: mascote-chegada .54s ease-out both; }
-@keyframes mascote-chegada { 0% { opacity: .72; transform: translateY(7px) rotate(-3deg); } 66% { transform: translateY(-2px) rotate(2deg); } }
-.guia-mascote-intro { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; gap: 12px; }
-.guia-mascote-intro .mascote { width: 80px; --mascote-altura: 90px; border-radius: 12px; background: #F4E8D6; overflow: hidden; }
-.guia-mascote-intro .mascote img { object-fit: cover; object-position: center top; }
+.guia-mascote-intro { display: grid; grid-template-columns: clamp(102px, 25vw, 148px) minmax(0, 1fr); align-items: center; gap: 12px; }
+.guia-mascote-figura { position: relative; border-radius: 12px; background: #F4E8D6; }
+.guia-mascote-figura .mascote { --mascote-altura: clamp(120px, 31vw, 154px); border-radius: inherit; overflow: hidden; }
+.guia-mascote-figura .mascote-pausa { right: 4px; bottom: 4px; }
 .guia-mascote-intro p, .guia-mascote-resposta p { margin: 0; font-size: 14px; }
 .guia-mascote-escolhas { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 .guia-escolha {
