@@ -3,6 +3,7 @@ import { Metadados, Selo, ir } from '../componentes/Comuns.jsx'
 import Visualizador from '../componentes/Visualizador.jsx'
 import { useApp } from '../estado.jsx'
 import { NaoEncontrada } from './Trilhas.jsx'
+import { AcoesApresentacao } from './Apresentacoes.jsx'
 
 const VOLTAR = {
   inicio: ['inicio', 'Voltar ao Início'],
@@ -15,6 +16,8 @@ const VOLTAR = {
   interacao: ['interacao', 'Voltar ao Espaço de interação'],
   catalogo: ['catalogo', 'Voltar ao catálogo'],
   pausa: ['pausa', 'Voltar ao Pausa para Cuidar'],
+  apresentacoes: ['apresentacoes', 'Voltar às apresentações'],
+  apresentacao: ['apresentacoes', 'Voltar às apresentações'],
 }
 
 export default function Conteudo({ id }) {
@@ -42,6 +45,7 @@ export default function Conteudo({ id }) {
             </button>
           </p>
         )}
+        <AcoesApresentacao c={c} />
       </header>
       <div className="cont-corpo">
         <section className="cont-material" aria-label="Material">

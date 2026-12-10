@@ -110,6 +110,7 @@ export const CHAVES = {
   catalogo: 'conectatreina:catalogo:v1',
   prefs: 'conectatreina:preferencias:v1',
   sessao: 'conectatreina:sessao:v1',
+  apresentacoes: 'conectatreina:apresentacoes:v1',
 }
 export function ler(chave, padrao) {
   try {
@@ -119,6 +120,10 @@ export function ler(chave, padrao) {
 }
 export function gravar(chave, valor) {
   try { localStorage.setItem(chave, JSON.stringify(valor)) } catch { /* armazenamento indisponível */ }
+}
+// Como gravar, mas diz se deu certo (as imagens das apresentações podem encher o armazenamento).
+export function gravarOk(chave, valor) {
+  try { localStorage.setItem(chave, JSON.stringify(valor)); return true } catch { return false }
 }
 export function apagar(chave) {
   try { localStorage.removeItem(chave) } catch { /* armazenamento indisponível */ }

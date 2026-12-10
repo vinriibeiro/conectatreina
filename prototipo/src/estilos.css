@@ -824,3 +824,60 @@ tr.editando td { background: var(--fundo); }
   .sm-capa-lia { max-height: 160px; }
   .sm-midia:has(.sm-midia-lia) { display: none; }
 }
+
+/* ---------- Apresentações (modelo padrão) ---------- */
+/* Miniaturas e prévia: o slide é desenhado a 960 px e reduzido, como no arquivo. */
+.apr-quadro { width: 240px; max-width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; box-shadow: 0 1px 3px rgba(16, 24, 32, .12); background: #FAF8F3; }
+.apr-quadro .slides { width: 960px; zoom: .25; }
+.apr-quadro .sm { aspect-ratio: 16 / 9; border: 0; border-radius: 0; }
+.apr-mini { margin: 0; }
+.apr-mini figcaption { margin-top: 6px; font-size: 13px; color: var(--cinza); }
+.apr-modelo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 28px; padding: 22px 24px; margin-bottom: 28px; }
+.apr-modelo-txt { flex: 1 1 340px; }
+.apr-modelo-txt h2 { margin: 0 0 6px; font-size: 20px; }
+.apr-modelo-txt p { margin: 0 0 10px; }
+.apr-modelo-minis { display: flex; flex-wrap: wrap; gap: 14px; }
+.apr-lista-secao h2 { font-size: 20px; margin: 0 0 14px; }
+.apr-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.apr-item { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; padding: 16px 18px; }
+.apr-item-txt { flex: 1 1 280px; min-width: 0; }
+.apr-item-txt h3 { margin: 0 0 4px; font-size: 18px; overflow-wrap: anywhere; }
+.apr-item-txt h3 a { text-decoration: none; }
+.apr-item-txt h3 a:hover { text-decoration: underline; }
+.apr-item-txt .leve { margin: 0 0 12px; }
+.apr-nota { display: flex; gap: 8px; align-items: flex-start; margin-top: 18px; }
+.apr-nota svg { flex: none; margin-top: 4px; }
+.cont-apr { margin: 14px 0 0; }
+
+.apr-editor { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 24px; align-items: start; }
+.apr-campos { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.apr-bloco { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 18px 20px; min-width: 0; }
+.apr-bloco legend { float: left; width: 100%; padding: 0; font-weight: 750; font-size: 16px; overflow-wrap: anywhere; }
+.apr-bloco legend + * { clear: both; }
+.apr-ativo { border-color: var(--azul); box-shadow: 0 0 0 3px var(--azul-suave); }
+.apr-duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.campo input[type="date"] { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--linha-forte); border-radius: 8px; background: #fff; font-size: 15px; }
+.campo input[type="date"]:focus { border-color: var(--azul); box-shadow: 0 0 0 4px var(--azul-suave); outline: none; }
+.campo input[type="file"] { font-size: 14px; }
+.campo input[type="file"]::file-selector-button { min-height: 40px; margin-right: 12px; padding: 8px 14px; border: 1px solid var(--linha-forte); border-radius: 8px; background: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+.apr-slides { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.apr-imagem { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
+.apr-imagem img { width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--linha); }
+.apr-imagem .campo { flex: 1 1 220px; }
+.apr-slide-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.apr-slide-acoes .btn { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+.apr-adicionar { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+.apr-adicionar .campo { flex: 1 1 240px; }
+.apr-lado { align-self: stretch; }
+.apr-lado-fixo { position: sticky; top: calc(var(--cab) + 16px); display: flex; flex-direction: column; gap: 14px; }
+.apr-previa-rot { margin: 0; font-size: 14px; font-weight: 700; color: var(--texto-2); }
+.apr-previa { overflow: hidden; border-radius: var(--raio-p); box-shadow: var(--sombra-alta); }
+.apr-previa .slides { width: 960px; zoom: .5; }
+.apr-previa .sm { border: 0; border-radius: 0; }
+.apr-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 1100px) {
+  .apr-editor { grid-template-columns: 1fr; }
+  .apr-lado { order: -1; }
+  .apr-lado-fixo { position: static; }
+  .apr-previa .slides { width: auto; zoom: 1; }
+}

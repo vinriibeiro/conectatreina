@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import { CONFIG, CONTEUDOS, DESTAQUES, MURAL, PROGRESSO_INICIAL, TRILHAS } from './dados.js'
-import { CHAVES, FILTROS_VAZIOS, aplicarEdicoes, apagar, estadoTrilha, gravar, gravarSessao, isoLocal, ler, lerSessao, perfilDoEmail } from './logica.js'
+import { CHAVES, FILTROS_VAZIOS, aplicarEdicoes, apagar, estadoTrilha, gravar, gravarOk, gravarSessao, isoLocal, ler, lerSessao, perfilDoEmail } from './logica.js'
+import { CONTEUDO_MODELO, conteudoDaApresentacao } from './apresentacoes.js'
 
 const Ctx = createContext(null)
 export const useApp = () => useContext(Ctx)
@@ -13,6 +14,7 @@ export function ProvedorApp({ children }) {
   const [edicoes, setEdicoes] = useState(() => ler(CHAVES.catalogo, { conteudos: {}, novidade: null }))
   const [prefs, setPrefs] = useState(() => ({ ...PREFS_PADRAO, ...ler(CHAVES.prefs, {}) }))
   const [mural, setMural] = useState(MURAL.postIts)
+  const [apresentacoes, setApresentacoes] = useState(() => ler(CHAVES.apresentacoes, []))
   // Estado de navegação: só na memória da sessão.
   const [biblioteca, setBiblioteca] = useState({ consulta: '', filtros: FILTROS_VAZIOS })
   const [buscaFaq, setBuscaFaq] = useState('')
@@ -31,7 +33,10 @@ export function ProvedorApp({ children }) {
   const atualizarProgresso = (fn) => setProgresso((p) => { const n = fn(p); gravar(CHAVES.progresso, n); return n })
   const atualizarEdicoes = (fn) => setEdicoes((e) => { const n = fn(e); gravar(CHAVES.catalogo, n); return n })
 
-  const conteudos = useMemo(() => aplicarEdicoes(CONTEUDOS, edicoes), [edicoes])
+  // O modelo de apresentação e as apresentações criadas entram na Biblioteca como materiais.
+  const conteudos = useMemo(() => [
+    ...aplicarEdicoes(CONTEUDOS, edicoes), CONTEUDO_MODELO, ...apresentacoes.map(conteudoDaApresentacao),
+  ], [edicoes, apresentacoes])
   const porId = useMemo(() => Object.fromEntries(conteudos.map((c) => [c.id, c])), [conteudos])
   const trilhas = useMemo(() => TRILHAS.map((t) => estadoTrilha(t, progresso.concluidas)), [progresso.concluidas])
   const destaques = useMemo(() => ({ ...DESTAQUES, novidade: edicoes.novidade ?? DESTAQUES.novidade }), [edicoes.novidade])
@@ -83,8 +88,25 @@ export function ProvedorApp({ children }) {
       const { [id]: _removido, ...resto } = e.conteudos
       return { ...e, conteudos: resto }
     }),
+    apresentacoes,
+    // Devolve false quando o navegador não tem espaço (o estado não muda nesse caso).
+    salvarApresentacao: (a) => {
+      const salva = { ...a, autor: a.autor ?? usuario?.nome, atualizadoEm: isoLocal() }
+      const lista = apresentacoes.some((x) => x.id === a.id)
+        ? apresentacoes.map((x) => (x.id === a.id ? salva : x))
+        : [salva, ...apresentacoes]
+      if (!gravarOk(CHAVES.apresentacoes, lista)) return false
+      setApresentacoes(lista)
+      return true
+    },
+    excluirApresentacao: (id) => {
+      const lista = apresentacoes.filter((x) => x.id !== id)
+      gravar(CHAVES.apresentacoes, lista)
+      setApresentacoes(lista)
+    },
     definirNovidade: (novidade) => atualizarEdicoes((e) => ({ ...e, novidade })),
     reiniciar: () => {
+      // As apresentações criadas ficam: são trabalho da pessoa, não estado da demonstração.
       [CHAVES.progresso, CHAVES.catalogo, CHAVES.prefs].forEach(apagar)
       setProgresso({ ...PROGRESSO_INICIAL })
       setEdicoes({ conteudos: {}, novidade: null })

@@ -18,9 +18,10 @@ import Interacao from './telas/Interacao.jsx'
 import Faq from './telas/Faq.jsx'
 import Pausa from './telas/Pausa.jsx'
 import Catalogo from './telas/Catalogo.jsx'
+import { EditorApresentacao, ListaApresentacoes } from './telas/Apresentacoes.jsx'
 import Login from './telas/Login.jsx'
 
-const TELAS_SIMPLES = ['inicio', ...TOPICOS.map((topico) => topico.id), 'catalogo']
+const TELAS_SIMPLES = ['inicio', ...TOPICOS.map((topico) => topico.id), 'catalogo', 'apresentacoes']
 const SECOES_INTERACAO = ['mural', 'calendario', 'aniversariantes', 'reacao', 'sugestoes']
 
 function analisar(hash) {
@@ -29,6 +30,7 @@ function analisar(hash) {
   if (SECOES_INTERACAO.includes(h)) return { tela: 'interacao', secao: h, hash: h }
   if (h.startsWith('trilha-')) return { tela: 'trilha', id: h.slice(7), hash: h }
   if (h.startsWith('conteudo-')) return { tela: 'conteudo', id: h.slice(9), hash: h }
+  if (h.startsWith('apresentacao-')) return { tela: 'apresentacao', id: h.slice(13), hash: h }
   return { tela: '404', hash: h }
 }
 
@@ -37,8 +39,11 @@ function caminho(rota, ctx) {
   const topico = TOPICOS.find((t) => t.id === topicoDaRota(rota, ctx.origem))
   if (topico) itens.push([topico.nome, topico.hash])
   if (rota.tela === 'catalogo') itens.push(['Catálogo e destaques'])
+  if (rota.tela === 'apresentacoes') itens.push(['Apresentações'])
+  if (rota.tela === 'apresentacao') itens.push(['Apresentações', 'apresentacoes'], [rota.id === 'nova' ? 'Nova apresentação' : 'Editar apresentação'])
   if (rota.tela === 'trilha') { const t = ctx.trilhas.find((x) => x.id === rota.id); if (t) itens.push([t.nome]) }
   if (rota.tela === 'conteudo') {
+    if (['apresentacoes', 'apresentacao'].includes(ctx.origem?.tela)) itens.push(['Apresentações', 'apresentacoes'])
     if (ctx.origem?.tela === 'trilha') { const t = ctx.trilhas.find((x) => `trilha-${x.id}` === ctx.origem.hash); if (t) itens.push([t.nome, ctx.origem.hash]) }
     if (ctx.porId[rota.id]) itens.push([ctx.porId[rota.id].titulo])
   }
@@ -238,6 +243,7 @@ function MenuPerfil({ aoReiniciar, aoAbrirGuia }) {
             aoAbrirGuia()
           }}><Icone nome="faq" /> Guia da Lia</button>
           <a data-item href="#catalogo" onClick={() => setAberto(false)}><Icone nome="equipe" /> Catálogo e destaques <small>Equipe de Treinamento</small></a>
+          <a data-item href="#apresentacoes" onClick={() => setAberto(false)}><Icone nome="apresentacao" /> Apresentações <small>Modelo padrão</small></a>
           <button data-item type="button" onClick={() => { setAberto(false); aoReiniciar() }}><Icone nome="reiniciar" /> Reiniciar demonstração</button>
           <hr />
           <button data-item type="button" className="perfil-sair" onClick={() => { setAberto(false); sair() }}><Icone nome="sair" /> Sair</button>
@@ -324,6 +330,8 @@ function Portal() {
     case 'interacao': tela = <Interacao secao={rota.secao} />; break
     case 'pausa': tela = <Pausa />; break
     case 'catalogo': tela = <Catalogo aoReiniciar={abrirReinicio} />; break
+    case 'apresentacoes': tela = <ListaApresentacoes />; break
+    case 'apresentacao': tela = <EditorApresentacao key={rota.id} id={rota.id} />; break
     default: tela = <NaoEncontrada />
   }
 

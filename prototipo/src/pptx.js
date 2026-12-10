@@ -82,6 +82,7 @@ function trocarParagrafos(xml, nomeForma, paragrafos) {
 }
 
 function paragrafosTopicos(pontos) {
+  if (!pontos.length) return '<a:p><a:endParaRPr lang="pt-BR" sz="2000"/></a:p>'
   const letras = pontos.join('').length
   const sz = letras > 520 || pontos.length > 8 ? 1400 : letras > 320 || pontos.length > 6 ? 1600 : 2000
   const espaco = sz === 2000 ? 1600 : 900
@@ -100,7 +101,7 @@ function slideConteudo(base, s, numero) {
   // Número da página antes do título, para não confundir com um título “5”.
   let xml = trocarTexto(base, '5', String(numero))
   xml = trocarTexto(xml, 'Introdução', s.titulo || 'Sem título')
-  xml = trocarParagrafos(xml, 'TextBox 10', paragrafosTopicos(s.pontos?.length ? s.pontos : ['']))
+  xml = trocarParagrafos(xml, 'TextBox 10', paragrafosTopicos(s.pontos ?? []))
   if (s.imagem) {
     const f = encaixar(s.imagem.largura || 4, s.imagem.altura || 3)
     xml = xml.replace(/(name="Picture 12"[\s\S]*?<a:xfrm>)<a:off x="\d+" y="\d+"\/><a:ext cx="\d+" cy="\d+"\/>/,
