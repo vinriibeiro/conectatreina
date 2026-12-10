@@ -37,7 +37,7 @@ export function MinhasTrilhas() {
                 <Icone nome={t.completa ? 'check' : 'trilhas'} tamanho={18} />
                 <span>{t.atual ? <><strong>Próxima etapa</strong> · {t.atual.titulo}</> : <strong>Trilha concluída</strong>}</span>
               </p>
-              <Rota trilha={t} tamanho="pequeno" duracao={false} />
+              <Rota trilha={t} tamanho="pequeno" duracao={false} max={5} />
               <div className="trilha-card-pe">
                 <Progresso feitas={t.feitas} total={t.total} />
                 <button type="button" className="btn btn-pri" onClick={() => { selecionarEtapa(t.id, (t.atual ?? t.etapas[0]).id); ir(`trilha-${t.id}`) }}>

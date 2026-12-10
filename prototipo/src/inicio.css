@@ -203,7 +203,9 @@
 }
 .ae-atual .ae-marco { border-color: #EB8787; background: #B1232D; }
 .ae-concluida .ae-marco { border-color: #9BD7A6; background: #255737; }
-.ae-titulo { font-size: 13px; line-height: 1.25; font-weight: 720; }
+.ae-titulo { font-size: 13px; line-height: 1.25; font-weight: 720; overflow-wrap: anywhere; hyphens: auto; }
+.ae-mais .ae-botao { border: 1px dashed #85736A; text-decoration: none; }
+.ae-mais .ae-marco { border-style: dashed; background: transparent; font-size: 12px; }
 .ae-sit { color: var(--trilha-suave); font-size: 11px; }
 .ae-atual .ae-sit { color: #FFD5D5; font-weight: 750; }
 .ae-concluida .ae-sit { color: #AAE1B0; }

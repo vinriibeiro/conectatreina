@@ -191,6 +191,9 @@ button.parada-botao:hover { background: var(--azul-suave); }
 .p-concluida .parada-sit { color: var(--ok); }
 .p-atual .parada-sit { color: var(--marca); font-weight: 650; }
 .rota-pequeno .parada-titulo { font-size: 13px; }
+.parada-titulo { overflow-wrap: anywhere; hyphens: auto; }
+.parada-mais .parada-marco { border: 1.5px dashed var(--linha-forte); background: transparent; color: var(--texto-2); font-size: 11px; }
+.parada-mais .parada-titulo { color: var(--texto-2); font-weight: 600; }
 .rota-pequeno .parada-marco { font-size: 12px; }
 /* vertical: sempre na coluna da trilha; nos demais, quando falta largura */
 .rota-medio .rota-paradas { grid-template-columns: minmax(0, 1fr); }

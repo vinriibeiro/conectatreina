@@ -46,7 +46,9 @@ function previsualizar({ conteudos, trilhas, porId, destaques }) {
   const referencias = [...new Set([destaques.novidade.conteudoId, ...destaques.filaEditorial])]
 
   return {
-    trilhas: trilhas.map((t) => [`trilha-${t.id}`, t.nome, `${t.feitas} de ${t.total} etapas concluídas`]),
+    // Só as próximas três trilhas ainda abertas, para a prévia não esticar a grade de tópicos.
+    trilhas: [...trilhas.filter((t) => t.feitas < t.total), ...trilhas.filter((t) => t.feitas >= t.total)].slice(0, 3)
+      .map((t) => [`trilha-${t.id}`, t.nome, `${t.feitas} de ${t.total} etapas concluídas`]),
     biblioteca: materiais(referencias),
     videos: conteudos.filter((c) => c.recurso.tipo === 'video').slice(0, 2).map(material),
     pratica: atividades.filter((c) => ['quiz', 'jogo'].includes(ATIVIDADES[c.recurso.atividadeId]?.tipo)).slice(0, 2).map(material),
@@ -132,7 +134,7 @@ export function ExplorarTopicos({ selecionado, aoSelecionar }) {
                   </li>
                 ))}
               </ul>
-              <a className="topico-abrir" href={`#${t.hash}`}>{t.acao} <Icone nome="seta" tamanho={17} /></a>
+              <a className="topico-abrir" href={`#${t.hash}`}>{t.acao}{t.id === 'trilhas' && app.trilhas.length > 3 ? ` (${app.trilhas.length})` : ''} <Icone nome="seta" tamanho={17} /></a>
             </div>
           ))}
         </div>

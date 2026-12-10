@@ -12,6 +12,12 @@ function Abertura({ aoAbrirGuia, aoExplorar }) {
     selecionarEtapa(trilha.id, etapa.id)
     ir(`trilha-${trilha.id}`)
   }
+  // A faixa mostra até 5 etapas a partir da atual; o resto fica no link para a trilha.
+  const MAX_ETAPAS = 5
+  const atualIdx = Math.max(0, trilha.etapas.findIndex((e) => e.situacao === 'atual'))
+  const desde = Math.max(0, Math.min(atualIdx, trilha.etapas.length - MAX_ETAPAS))
+  const visiveis = trilha.etapas.slice(desde, desde + MAX_ETAPAS)
+  const depois = trilha.etapas.length - desde - visiveis.length
   const rotulo = trilha.completa ? 'Rever Ambientação'
     : inicio ? 'Começar Ambientação'
       : trilha.feitas === 0 ? 'Iniciar Capacitação' : 'Continuar trilha'
@@ -62,7 +68,9 @@ function Abertura({ aoAbrirGuia, aoExplorar }) {
           </div>
         </div>
         <ol className="abertura-etapas">
-          {trilha.etapas.map((e, i) => (
+          {visiveis.map((e, j) => {
+            const i = desde + j
+            return (
             <li key={e.id} className={`ae-${e.situacao}`}>
               <button type="button" className="ae-botao" aria-current={e.situacao === 'atual' ? 'step' : undefined}
                 onClick={() => abrir(e)}>
@@ -71,7 +79,17 @@ function Abertura({ aoAbrirGuia, aoExplorar }) {
                 <span className="ae-sit">{e.concluida ? 'Concluída' : e.situacao === 'atual' ? 'Próxima etapa' : e.duracao}</span>
               </button>
             </li>
-          ))}
+            )
+          })}
+          {depois > 0 && (
+            <li className="ae-mais">
+              <a className="ae-botao" href={`#trilha-${trilha.id}`}>
+                <span className="ae-marco" aria-hidden="true">+{depois}</span>
+                <span className="ae-titulo">{depois === 1 ? 'Mais 1 etapa' : `Mais ${depois} etapas`}</span>
+                <span className="ae-sit">Ver a trilha</span>
+              </a>
+            </li>
+          )}
         </ol>
       </section>
     </div>
