@@ -5,6 +5,8 @@ import { EMAIL_VALIDO, FILTROS_VAZIOS, aplicarEdicoes, dicaVigente, estadoTrilha
 
 let n = 0
 const ok = (nome, fn) => { fn(); n++; console.log(`ok  ${nome}`) }
+// As trilhas da Ambientação real vêm antes; as de demonstração são achadas pelo id.
+const TRILHA = (id) => TRILHAS.find((t) => t.id === id)
 const ids = new Set(CONTEUDOS.map((c) => c.id))
 const CAMPOS = ['id', 'titulo', 'descricao', 'categoria', 'tema', 'celula', 'formato', 'publico', 'versao', 'atualizadoEm', 'responsavel', 'recurso']
 
@@ -23,14 +25,14 @@ ok('referências entre entidades apontam para conteúdos existentes', () => {
   for (const c of CONTEUDOS) if (c.recurso.tipo === 'atividade') assert.ok(ATIVIDADES[c.recurso.atividadeId])
 })
 ok('protótipo começa zerado: Ambientação em 0/4 na “Boas-vindas”; Capacitação com 3, também em 0', () => {
-  const amb = estadoTrilha(TRILHAS[0], PROGRESSO_INICIAL.concluidas)
+  const amb = estadoTrilha(TRILHA('ambientacao'), PROGRESSO_INICIAL.concluidas)
   assert.equal(amb.total, 4); assert.equal(amb.feitas, 0)
-  assert.equal(amb.atual.id, TRILHAS[0].etapas[0].id)
-  assert.equal(TRILHAS[1].etapas.length, 3)
-  assert.equal(estadoTrilha(TRILHAS[1], PROGRESSO_INICIAL.concluidas).feitas, 0)
+  assert.equal(amb.atual.id, TRILHA('ambientacao').etapas[0].id)
+  assert.equal(TRILHA('capacitacao').etapas.length, 3)
+  assert.equal(estadoTrilha(TRILHA('capacitacao'), PROGRESSO_INICIAL.concluidas).feitas, 0)
 })
 ok('concluir etapas avança a trilha: depois de três, a etapa seguinte vira a atual', () => {
-  const amb = estadoTrilha(TRILHAS[0], ['amb-1', 'amb-2', 'amb-3'])
+  const amb = estadoTrilha(TRILHA('ambientacao'), ['amb-1', 'amb-2', 'amb-3'])
   assert.equal(amb.feitas, 3); assert.equal(amb.atual.titulo, 'Prática de encerramento')
 })
 ok('busca por “chamado” devolve itens reais do catálogo', () => {

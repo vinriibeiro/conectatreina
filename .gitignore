@@ -1,7 +1,5 @@
 node_modules/
 prototipo/dist/
-# Conteúdo real da Ambientação: só na máquina da Equipe de Treinamento
-prototipo/src/interno/
 .DS_Store
 Thumbs.db
 ~$*
