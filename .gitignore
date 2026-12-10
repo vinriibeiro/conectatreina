@@ -1,5 +1,7 @@
 node_modules/
 prototipo/dist/
+# Conteúdo real da Ambientação: só na máquina da Equipe de Treinamento
+prototipo/src/interno/
 .DS_Store
 Thumbs.db
 ~$*
@@ -7,6 +9,7 @@ Thumbs.db
 # Documentos do projeto: ficam só nesta máquina, fora do repositório público
 PDR_ConectaTreina.md
 planejamento_inicial.md
+mapa_material_trilhas.md
 *.pptx
 logo-conectatreina.png
 logo-conectatreina.svg

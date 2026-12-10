@@ -15,6 +15,11 @@ function Blocos({ blocos }) {
     if (b.t === 'citacao') return <blockquote key={i}>{b.x}</blockquote>
     if (b.t === 'checklist') return <ChecklistLeitura key={i} itens={b.x} />
     if (b.t === 'definicoes') return <dl key={i} className="definicoes">{b.x.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    if (b.t === 'links') return (
+      <dl key={i} className="definicoes links-doc">{b.x.map(([k, url, v]) => (
+        <div key={k}><dt><a className="link" href={url} target="_blank" rel="noopener noreferrer">{k}<span className="sr-only"> (abre em nova aba)</span></a></dt><dd>{v}</dd></div>
+      ))}</dl>
+    )
     return null
   })
 }
@@ -75,7 +80,7 @@ function VisualizadorPdf({ recurso, c }) {
           </header>
           <h2>{p.titulo}</h2>
           <Blocos blocos={p.blocos} />
-          <footer className="pdf-rodape">Uso interno · Material fictício de demonstração · {pagina + 1}/{total}</footer>
+          <footer className="pdf-rodape">Uso interno · {recurso.rodape ?? 'Material fictício de demonstração'} · {pagina + 1}/{total}</footer>
         </article>
       </div>
       <nav className="pdf-sumario" aria-label="Seções do PDF">
@@ -97,10 +102,11 @@ function Apresentacao({ recurso, c }) {
   }
   return (
     <div className="slides" role="region" aria-roledescription="apresentação" aria-label={c.titulo} tabIndex={0} onKeyDown={tecla}>
-      <div className="slide" aria-live="polite">
+      <div className={`slide${s.pontos.join('').length > 420 || s.pontos.length > 7 ? ' slide-longo' : ''}`} aria-live="polite">
         <span className="slide-num">{i + 1}/{total}</span>
         <h2>{s.titulo}</h2>
-        <ul>{s.pontos.map((p) => <li key={p}>{p}</li>)}</ul>
+        {s.pontos.length > 0 && <ul>{s.pontos.map((p) => <li key={p}>{p}</li>)}</ul>}
+        {s.imagem && <p className="slide-imagem"><Icone nome="info" tamanho={16} /><span><strong>No slide original:</strong> {s.imagem}</span></p>}
         <span className="slide-marca" aria-hidden="true" />
       </div>
       <div className="slides-ctrl">
@@ -110,7 +116,7 @@ function Apresentacao({ recurso, c }) {
       </div>
       <ol className="slides-mini" aria-label="Ir para o slide">
         {recurso.slides.map((x, n) => (
-          <li key={x.titulo}><button type="button" aria-current={n === i ? 'true' : undefined} onClick={() => setI(n)}>
+          <li key={`${n}-${x.titulo}`}><button type="button" aria-current={n === i ? 'true' : undefined} onClick={() => setI(n)}>
             <span className="sr-only">Slide {n + 1}: </span>{x.titulo}</button></li>
         ))}
       </ol>

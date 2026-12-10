@@ -35,7 +35,7 @@ function QuizTentativa({ a, tentativa, novaTentativa }) {
         <div className="ativ-resultado" ref={cab} tabIndex={-1}>
           <span className="placar"><strong>{acertos}</strong> de {total}</span>
           <div>
-            <h2>{acertos === total ? 'Tudo certo!' : acertos >= 2 ? 'Bom resultado' : 'Vale revisar o guia'}</h2>
+            <h2>{acertos === total ? 'Tudo certo!' : acertos / total >= 0.6 ? 'Bom resultado' : 'Vale revisar o material'}</h2>
             <p>Tentativa {tentativa} · {acertos} {acertos === 1 ? 'acerto' : 'acertos'} em {total} perguntas.</p>
           </div>
         </div>
@@ -54,7 +54,7 @@ function QuizTentativa({ a, tentativa, novaTentativa }) {
         </ol>
         <div className="linha-botoes">
           <button type="button" className="btn btn-pri" onClick={novaTentativa}><Icone nome="reiniciar" /> Tentar novamente</button>
-          <a className="btn btn-sec" href="#conteudo-guia-base-conhecimento">Rever o guia de consulta</a>
+          <a className="btn btn-sec" href={`#conteudo-${a.revisao?.conteudoId ?? 'guia-base-conhecimento'}`}>{a.revisao?.rotulo ?? 'Rever o guia de consulta'}</a>
         </div>
       </div>
     )
@@ -86,12 +86,21 @@ function QuizTentativa({ a, tentativa, novaTentativa }) {
 }
 
 // ---------------- Jogo de associação ----------------
-function Jogo({ a }) {
-  const [rodada, setRodada] = useState(1)
-  return <JogoRodada key={rodada} a={a} reiniciar={() => setRodada((n) => n + 1)} />
+const ROTULOS_JOGO = {
+  esquerda: 'Etapas', direita: 'Ações', unidade: 'pares', fim: 'Fluxo completo!',
+  instrucao: 'Escolha uma etapa e depois a ação correspondente (ou o contrário). Funciona com mouse, toque ou teclado (Tab e Enter).',
 }
 
-function JogoRodada({ a, reiniciar }) {
+function Jogo({ a }) {
+  const [rodada, setRodada] = useState(1)
+  const R = { ...ROTULOS_JOGO, ...a.rotulos }
+  const reiniciar = () => setRodada((n) => n + 1)
+  return a.modo === 'categorias'
+    ? <JogoCategorias key={rodada} a={a} R={R} reiniciar={reiniciar} />
+    : <JogoRodada key={rodada} a={a} R={R} reiniciar={reiniciar} />
+}
+
+function JogoRodada({ a, R, reiniciar }) {
   const [etapa, setEtapa] = useState(null)
   const [acao, setAcao] = useState(null)
   const [feitos, setFeitos] = useState([])
@@ -116,11 +125,11 @@ function JogoRodada({ a, reiniciar }) {
 
   return (
     <div className="ativ jogo">
-      <p className="ativ-instr">Escolha uma etapa e depois a ação correspondente (ou o contrário). Funciona com mouse, toque ou teclado (Tab e Enter).</p>
-      <div className="ativ-topo"><span>{feitos.length} de {total} pares</span><span>{tentativas} {tentativas === 1 ? 'tentativa' : 'tentativas'}</span></div>
+      <p className="ativ-instr">{R.instrucao}</p>
+      <div className="ativ-topo"><span>{feitos.length} de {total} {R.unidade}</span><span>{tentativas} {tentativas === 1 ? 'tentativa' : 'tentativas'}</span></div>
       <div className="jogo-cols">
         <div role="group" aria-labelledby="jogo-etapas">
-          <h3 id="jogo-etapas">Etapas</h3>
+          <h3 id="jogo-etapas">{R.esquerda}</h3>
           {a.pares.map((p, i) => {
             const ok = feitos.includes(i)
             return (
@@ -132,7 +141,7 @@ function JogoRodada({ a, reiniciar }) {
           })}
         </div>
         <div role="group" aria-labelledby="jogo-acoes">
-          <h3 id="jogo-acoes">Ações</h3>
+          <h3 id="jogo-acoes">{R.direita}</h3>
           {acoes.map(({ i, x }) => {
             const ok = feitos.includes(i)
             return (
@@ -147,10 +156,80 @@ function JogoRodada({ a, reiniciar }) {
       <p className={`jogo-msg ${msg.tipo}`} role="status">{msg.t}</p>
       {fim && (
         <div className="ativ-resultado">
-          <span className="placar"><strong>{total}</strong> pares</span>
+          <span className="placar"><strong>{total}</strong> {R.unidade}</span>
           <div>
-            <h2>Fluxo completo!</h2>
-            <p>Você associou as {total} etapas em {tentativas} tentativas{tentativas === total ? ', sem erros' : ''}.</p>
+            <h2>{R.fim}</h2>
+            <p>Você associou os {total} {R.unidade} em {tentativas} tentativas{tentativas === total ? ', sem erros' : ''}.</p>
+            <button type="button" className="btn btn-pri" onClick={reiniciar}><Icone nome="reiniciar" /> Jogar novamente</button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ---------------- Jogo de classificação ----------------
+// Várias situações para poucas categorias: escolha a situação e depois a categoria (ou o contrário).
+function JogoCategorias({ a, R, reiniciar }) {
+  const [item, setItem] = useState(null)
+  const [cat, setCat] = useState(null)
+  const [feitos, setFeitos] = useState([])
+  const [tentativas, setTentativas] = useState(0)
+  const [msg, setMsg] = useState({ t: '', tipo: '' })
+  const total = a.itens.length
+  const fim = feitos.length === total
+
+  const testar = (i, k) => {
+    setTentativas((n) => n + 1)
+    const it = a.itens[i]
+    if (it.categoria === k) {
+      setFeitos((f) => [...f, i])
+      setMsg({ t: `Certo: ${it.x} → ${a.categorias[k]}.${it.explicacao ? ` ${it.explicacao}` : ''}`, tipo: 'ok' })
+    } else {
+      setMsg({ t: `“${it.x}” não fica em ${a.categorias[k]}. Tente outra opção.`, tipo: 'nok' })
+    }
+    setItem(null); setCat(null)
+  }
+  const escolherItem = (i) => { if (cat !== null) testar(i, cat); else setItem(item === i ? null : i) }
+  const escolherCat = (k) => { if (item !== null) testar(item, k); else setCat(cat === k ? null : k) }
+
+  return (
+    <div className="ativ jogo">
+      <p className="ativ-instr">{R.instrucao}</p>
+      <div className="ativ-topo"><span>{feitos.length} de {total} {R.unidade}</span><span>{tentativas} {tentativas === 1 ? 'tentativa' : 'tentativas'}</span></div>
+      <div className="jogo-cols">
+        <div role="group" aria-labelledby="jogo-itens">
+          <h3 id="jogo-itens">{R.esquerda}</h3>
+          {a.itens.map((it, i) => {
+            const ok = feitos.includes(i)
+            return (
+              <button key={it.x} type="button" className={`peca peca-acao${ok ? ' feita' : ''}${item === i ? ' ativa' : ''}`}
+                aria-pressed={item === i} disabled={ok} onClick={() => escolherItem(i)}>
+                {ok && <span className="peca-par">{a.categorias[it.categoria]}</span>}{it.x}{ok && <span className="sr-only"> (classificada)</span>}
+              </button>
+            )
+          })}
+        </div>
+        <div role="group" aria-labelledby="jogo-cats">
+          <h3 id="jogo-cats">{R.direita}</h3>
+          {a.categorias.map((k, i) => {
+            const n = feitos.filter((f) => a.itens[f].categoria === i).length
+            return (
+              <button key={k} type="button" className={`peca peca-etapa${cat === i ? ' ativa' : ''}`}
+                aria-pressed={cat === i} onClick={() => escolherCat(i)}>
+                {k}{n > 0 && <span className="peca-conta"> · {n}</span>}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+      <p className={`jogo-msg ${msg.tipo}`} role="status">{msg.t}</p>
+      {fim && (
+        <div className="ativ-resultado">
+          <span className="placar"><strong>{total}</strong> {R.unidade}</span>
+          <div>
+            <h2>{R.fim}</h2>
+            <p>Você classificou as {total} {R.unidade} em {tentativas} tentativas{tentativas === total ? ', sem erros' : ''}.</p>
             <button type="button" className="btn btn-pri" onClick={reiniciar}><Icone nome="reiniciar" /> Jogar novamente</button>
           </div>
         </div>
@@ -283,13 +362,24 @@ function ProvaTentativa({ a, tentativa, historico, registrar, nova }) {
   )
 }
 
-// ---------------- Prática de encerramento ----------------
-function Pratica({ a }) {
-  const [rodada, setRodada] = useState(1)
-  return <PraticaRodada key={rodada} a={a} refazer={() => setRodada((n) => n + 1)} />
+// ---------------- Prática (caso, itens a conferir e mensagem) ----------------
+const TEXTOS_PRATICA = {
+  itens: '1. Marque o que precisa estar confirmado antes de encerrar',
+  mensagens: '2. Escolha a mensagem de encerramento',
+  itemCerto: 'deve ser confirmado', itemErrado: 'não se aplica a este caso',
+  faltaMensagem: 'Escolha uma mensagem para verificar.', verificar: 'Verificar encerramento',
+  tudoCerto: 'Encerramento correto.', quase: 'Quase lá.',
+  itensOk: 'Os itens conferidos estão certos.', itensNok: 'Revise os itens marcados: transferir ao N2 não faz parte de um caso resolvido.',
+  msgOk: 'A mensagem segue o roteiro.', msgNok: 'Use a mensagem padrão do Roteiro de encerramento.',
+  revisao: { conteudoId: 'roteiro-encerramento', rotulo: 'Abrir o Roteiro de encerramento' },
 }
 
-function PraticaRodada({ a, refazer }) {
+function Pratica({ a }) {
+  const [rodada, setRodada] = useState(1)
+  return <PraticaRodada key={rodada} a={a} T={{ ...TEXTOS_PRATICA, ...a.textos }} refazer={() => setRodada((n) => n + 1)} />
+}
+
+function PraticaRodada({ a, T, refazer }) {
   const [marcados, setMarcados] = useState([])
   const [msg, setMsg] = useState(null)
   const [verificado, setVerificado] = useState(false)
@@ -302,21 +392,21 @@ function PraticaRodada({ a, refazer }) {
   return (
     <div className="ativ">
       <div className="caso">
-        <p className="caso-num">Chamado fictício {a.caso.numero}</p>
+        <p className="caso-num">{a.caso.rotulo ?? `Chamado fictício ${a.caso.numero}`}</p>
         <p>{a.caso.relato}</p>
       </div>
       <fieldset className="questao">
-        <legend>1. Marque o que precisa estar confirmado antes de encerrar</legend>
+        <legend>{T.itens}</legend>
         {a.itens.map((it, i) => (
           <label key={it.x} className={`opcao-check${verificado ? (it.certo === marcados.includes(i) ? ' v-ok' : ' v-nok') : ''}`}>
             <input type="checkbox" checked={marcados.includes(i)} disabled={verificado}
               onChange={(e) => setMarcados((m) => (e.target.checked ? [...m, i] : m.filter((x) => x !== i)))} />
-            <span>{it.x}{verificado && <em> · {it.certo ? 'deve ser confirmado' : 'não se aplica a este caso'}</em>}</span>
+            <span>{it.x}{verificado && <em> · {it.certo ? T.itemCerto : T.itemErrado}</em>}</span>
           </label>
         ))}
       </fieldset>
       <fieldset className="questao">
-        <legend>2. Escolha a mensagem de encerramento</legend>
+        <legend>{T.mensagens}</legend>
         {a.mensagens.map((m, i) => (
           <label key={m.x} className={`opcao${msg === i ? ' marcada' : ''}`}>
             <input type="radio" name="msg-enc" checked={msg === i} disabled={verificado} onChange={() => { setMsg(i); setErro(false) }} />
@@ -325,17 +415,17 @@ function PraticaRodada({ a, refazer }) {
           </label>
         ))}
       </fieldset>
-      {erro && <p className="erro" role="alert"><Icone nome="alerta" tamanho={16} /> Escolha uma mensagem para verificar.</p>}
+      {erro && <p className="erro" role="alert"><Icone nome="alerta" tamanho={16} /> {T.faltaMensagem}</p>}
       {verificado ? (
         <div className={`retorno ${itensOk && msgOk ? 'ok' : 'nok'}`} role="status">
-          <p><strong>{itensOk && msgOk ? 'Encerramento correto.' : 'Quase lá.'}</strong> {itensOk ? 'Os itens conferidos estão certos.' : 'Revise os itens marcados: transferir ao N2 não faz parte de um caso resolvido.'} {msgOk ? 'A mensagem segue o roteiro.' : 'Use a mensagem padrão do Roteiro de encerramento.'}</p>
+          <p><strong>{itensOk && msgOk ? T.tudoCerto : T.quase}</strong> {itensOk ? T.itensOk : T.itensNok} {msgOk ? T.msgOk : T.msgNok}</p>
           <div className="linha-botoes">
             <button type="button" className="btn btn-sec" onClick={refazer}><Icone nome="reiniciar" /> Refazer</button>
-            <a className="btn btn-sec" href="#conteudo-roteiro-encerramento">Abrir o Roteiro de encerramento</a>
+            <a className="btn btn-sec" href={`#conteudo-${T.revisao.conteudoId}`}>{T.revisao.rotulo}</a>
           </div>
         </div>
       ) : (
-        <button type="button" className="btn btn-pri" onClick={verificar}>Verificar encerramento</button>
+        <button type="button" className="btn btn-pri" onClick={verificar}>{T.verificar}</button>
       )}
     </div>
   )

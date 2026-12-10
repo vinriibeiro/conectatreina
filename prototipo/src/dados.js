@@ -3,6 +3,8 @@
 // Para atualizar a demonstração, edite este arquivo: as telas leem tudo daqui.
 // Os conteúdos são referenciados por ID nas trilhas, nos destaques e nas atividades.
 
+import INTERNO from './interno.js'
+
 export const CONFIG = {
   produto: 'ConectaTreina',
   subtitulo: 'Biblioteca Digital de Aprendizagem',
@@ -472,3 +474,14 @@ export const DICAS_SEMANAIS = [
 ]
 
 export const PAUTA_BEM_ESTAR = ['Ergonomia e postura', 'Cuidados com a visão', 'Alimentação saudável', 'Qualidade do sono', 'Hidratação', 'Atividade física e alongamentos', 'Saúde mental e equilíbrio emocional', 'Campanhas de vacinação e prevenção']
+
+// Conteúdo interno (só no build interno): soma conteúdos, atividades e FAQ ao catálogo
+// e põe as trilhas internas antes das de demonstração.
+export function incorporar(x) {
+  CONTEUDOS.push(...(x.conteudos ?? []))
+  TRILHAS.unshift(...(x.trilhas ?? []))
+  Object.assign(ATIVIDADES, x.atividades ?? {})
+  FAQS.push(...(x.faqs ?? []))
+  Object.assign(CONFIG, x.config ?? {})
+}
+if (INTERNO) incorporar(INTERNO)

@@ -34,13 +34,15 @@ export default function Videos() {
                 </span>
                 <div className="video-info">
                   <div className="video-info-status">
-                    <span className="leve"><Icone nome="legenda" tamanho={16} /> Com transcrição</span>
+                    <span className="leve">{c.recurso.externo
+                      ? <><Icone nome="video" tamanho={16} /> Vídeo original</>
+                      : <><Icone nome="legenda" tamanho={16} /> Com transcrição</>}</span>
                     <span className={c.visto ? 'ok' : 'leve'}>{c.visto && <Icone nome="check" tamanho={14} />}{c.visto ? 'Visto' : 'Para assistir'}</span>
                   </div>
                   <h2 id={`titulo-${c.id}`}>{c.titulo}</h2>
                   <p>{c.descricao}</p>
                   <p className="item-meta">
-                    <span>{c.recurso.cenas.length} partes</span><span>Atualizado em {formatarData(c.atualizadoEm)}</span>
+                    <span>{c.recurso.externo ? c.recurso.externo.onde : `${c.recurso.cenas.length} partes`}</span><span>Atualizado em {formatarData(c.atualizadoEm)}</span>
                   </p>
                 </div>
               </a>

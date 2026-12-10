@@ -112,7 +112,7 @@ export default function Login() {
             <span>Acesso de demonstração: os dados já vêm preenchidos, é só clicar em <strong>Entrar</strong>. Na versão final, cada colaborador entra com o próprio usuário.</span>
           </p>
         </form>
-        <p className="login-rodape">Protótipo · nomes, materiais e avaliações são fictícios.</p>
+        <p className="login-rodape">{CONFIG.avisoLogin ?? 'Protótipo · nomes, materiais e avaliações são fictícios.'}</p>
       </main>
     </div>
   )

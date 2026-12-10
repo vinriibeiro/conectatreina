@@ -12,7 +12,9 @@ const ABAS = [
 
 const DETALHE = {
   quiz: (a) => `${a.perguntas.length} perguntas · pontuação e explicação de cada resposta`,
-  jogo: (a) => `${a.pares.length} pares · mouse, toque ou teclado`,
+  jogo: (a) => (a.modo === 'categorias'
+    ? `${a.itens.length} situações em ${a.categorias.length} categorias · mouse, toque ou teclado`
+    : `${a.pares.length} pares · mouse, toque ou teclado`),
   pratica: (a) => `${a.itens.length} itens de conferência e escolha da mensagem`,
   prova: (a) => `${a.questoes.length} questões · instruções, envio e resultado da tentativa`,
 }

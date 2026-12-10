@@ -106,7 +106,46 @@ function Cena({ visual, p }) {
   )
 }
 
+// Vídeo original hospedado fora do protótipo (arquivo grande demais para embutir).
+// Mostra onde assistir, o roteiro de apoio e a marcação de visto.
+function VideoExterno({ c }) {
+  const { progresso, marcarVisto, anunciar } = useApp()
+  const x = c.recurso.externo
+  const visto = progresso.vistos.includes(c.id)
+  return (
+    <div className="player-bloco">
+      <div className="video-externo">
+        <span className="video-externo-icone" aria-hidden="true"><Icone nome="play" tamanho={34} /></span>
+        <div>
+          <p className="video-externo-arquivo">{x.arquivo}{x.tamanho && <span className="leve"> · {x.tamanho}</span>}</p>
+          <p>{x.aviso}</p>
+          <a className="btn btn-pri" href={x.url} target="_blank" rel="noopener noreferrer">
+            <Icone nome="play" /> {x.rotulo ?? 'Assistir ao vídeo'} <span className="sr-only">(abre em nova aba)</span>
+          </a>
+        </div>
+      </div>
+      <div className="player-rodape">
+        <button type="button" className={`btn ${visto ? 'btn-ok' : 'btn-sec'}`} aria-pressed={visto}
+          onClick={() => { marcarVisto(c.id, !visto); anunciar(visto ? 'Marcação de visto removida.' : 'Vídeo marcado como visto.') }}>
+          <Icone nome="check" /> {visto ? 'Visto' : 'Marcar como visto'}
+        </button>
+      </div>
+      {c.recurso.apoio?.length > 0 && (
+        <section className="transcricao" aria-labelledby={`ap-${c.id}`}>
+          <h2 id={`ap-${c.id}`}>Para a conversa depois do vídeo</h2>
+          <ul className="video-apoio">{c.recurso.apoio.map((t) => <li key={t}>{t}</li>)}</ul>
+        </section>
+      )}
+    </div>
+  )
+}
+
 export default function Player({ c }) {
+  if (c.recurso.externo) return <VideoExterno c={c} />
+  return <PlayerLocal c={c} />
+}
+
+function PlayerLocal({ c }) {
   const { prefs, definirPref, progresso, marcarVisto, anunciar } = useApp()
   const cenas = c.recurso.cenas
   const duracao = cenas[cenas.length - 1].ate

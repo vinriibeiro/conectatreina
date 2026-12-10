@@ -90,6 +90,17 @@ export function Metadados({ c }) {
   return (
     <dl className="metadados">
       {linhas.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      {c.fontes?.length > 0 && (
+        <div className="metadados-fontes">
+          <dt>{c.fontes.length === 1 ? 'Arquivo de origem' : 'Arquivos de origem'}</dt>
+          <dd><ul>{c.fontes.map((f) => (
+            <li key={f.link}>
+              <a className="link" href={f.link} target="_blank" rel="noopener noreferrer">{f.arquivo}<span className="sr-only"> (abre em nova aba)</span></a>
+              <span className="leve"> · {[f.pasta, f.papel, f.modificado && `alterado em ${formatarData(f.modificado)}`].filter(Boolean).join(' · ')}</span>
+            </li>
+          ))}</ul></dd>
+        </div>
+      )}
     </dl>
   )
 }

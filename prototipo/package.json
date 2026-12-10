@@ -5,7 +5,9 @@
   "description": "Protótipo navegável do ConectaTreina para demonstração ao MDS",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node testes.mjs"
+    "build:interno": "node build.mjs --interno",
+    "test": "node testes.mjs",
+    "test:interno": "node src/interno/testes.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "5.3.1",
