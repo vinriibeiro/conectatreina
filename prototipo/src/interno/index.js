@@ -11,26 +11,33 @@ const fonte = (pasta, arquivo, modificado, papel) => ({
   pasta, arquivo, modificado, papel,
   link: `${SP}?id=${encodeURIComponent(`${RAIZ}/${pasta}/${arquivo}`)}&parent=${encodeURIComponent(`${RAIZ}/${pasta}`)}`,
 })
+// Player e visualizador do próprio SharePoint, embutidos na página (pedem o login da Central IT).
+const EMBED = 'https://centralitltda.sharepoint.com/sites/MDSEquipeTreinamento/_layouts/15/embed.aspx?UniqueId='
 
-// Os 67 arquivos de origem: 18 do 2º e 3º dia, 2 de RESUMO E LINKS, 16 do 4º dia, 5 do 5º dia,
+// Os 72 arquivos de origem: 18 do 2º e 3º dia (8 deles já no Acervo) e as 5 versões novas de 10/12/2026, 2 de RESUMO E LINKS, 16 do 4º dia, 5 do 5º dia,
 // a Ordem Cronológica do Atendimento, 2 do 6º dia, 5 do 7º dia, a prova prática (PROVA), o caderno do agente
 // e 16 do 1º dia.
 export const ARQUIVOS = {
-  roteiro: fonte('2º DIA', '01. Roteiro de Atendimento Generalista (RESUMIDO) - Copiar.docx', '2026-09-23', 'versão vigente'),
+  roteiro: fonte('Acervo de Materiais Desatualizados', '01. Roteiro de Atendimento Generalista (RESUMIDO) - Copiar.docx', '2026-09-23', 'versão vigente'),
   roteiroAnterior: fonte('2º DIA', '01. Roteiro de Atendimento Generalista (RESUMIDO).docx', '2026-02-11', 'versão anterior'),
-  sistemas: fonte('2º DIA', '02.1. Exposição dialogada sobre os sistemas Xcally, SIBEC e CitsmartX.pptx', '2026-11-16', 'apresentação vigente'),
-  sistemasPdf: fonte('2º DIA', '02.1. Exposição dialogada sobre os sistemas Xcally, SIBEC e CitsmartX.pptx.pdf', '2026-08-12', 'PDF da versão anterior'),
+  sistemas: fonte('Acervo de Materiais Desatualizados', '02.1. Exposição dialogada sobre os sistemas Xcally, SIBEC e CitsmartX.pptx', '2026-11-16', 'apresentação vigente'),
+  sistemasPdf: fonte('Acervo de Materiais Desatualizados', '02.1. Exposição dialogada sobre os sistemas Xcally, SIBEC e CitsmartX.pptx.pdf', '2026-08-12', 'PDF da versão anterior'),
   reflexao: fonte('2º DIA', '03. Reflexão sobre o papel da Assitência Social e o dever da central 121 em fornecer informações de acesso à direitos.pptx', '2026-11-17', 'apresentação'),
-  reflexaoPdf: fonte('2º DIA', '03. Reflexão sobre o papel da Assitência Social e o dever da central 121 em fornecer informações de acesso à direitos NOVO MATERIAL.pdf', '2026-11-17', 'mesmo conteúdo em PDF'),
-  snas: fonte('2º DIA', '04. SNAS - Atualizado.pptx', '2026-05-22', 'apresentação e dinâmica'),
+  reflexaoPdf: fonte('Acervo de Materiais Desatualizados', '03. Reflexão sobre o papel da Assitência Social e o dever da central 121 em fornecer informações de acesso à direitos NOVO MATERIAL.pdf', '2026-11-17', 'mesmo conteúdo em PDF'),
+  snas: fonte('Acervo de Materiais Desatualizados', '04. SNAS - Atualizado.pptx', '2026-05-22', 'apresentação e dinâmica'),
+  sistemasAtual: fonte('2º DIA', '02. Exposicao dialogada sobre os sistemas - Atualizado.pptx', '2026-12-10', 'versão atual, publicada em 10/12/2026'),
+  snasAtual: fonte('2º DIA', '04. SNAS - Atualizado 4.pptx', '2026-12-10', 'versão atual, publicada em 10/12/2026'),
   conceitos: fonte('2º DIA', '05. Dinâmica Conceitos SUAS.docx', '2026-02-12', 'dinâmica'),
+  sagicadAtual: fonte('3º DIA', '02. SAGICAD - Atualizado 3.pptx', '2026-12-10', 'versão atual, publicada em 10/12/2026'),
+  carteiraAtual: fonte('3º DIA', '06. Carteira da Pessoa Idosa - Atualizado 3.pptx', '2026-12-10', 'versão atual, publicada em 10/12/2026'),
+  bpcAtual: fonte('3º DIA', '07. BPC - Atualizado 3 (1).pptx', '2026-12-10', 'versão atual, publicada em 10/12/2026'),
   videoCadunico: fonte('3º DIA', '01. Apresentação do vídeo sobre Cadastro Único.mp4', '2026-02-12', 'vídeo'),
-  sagicad: fonte('3º DIA', '02. SAGICAD - ATUALIZADO.pptx', '2026-11-18', 'apresentação'),
+  sagicad: fonte('Acervo de Materiais Desatualizados', '02. SAGICAD - ATUALIZADO.pptx', '2026-11-18', 'apresentação'),
   videoDiversidade: fonte('3º DIA', '03. Apresentação do Vídeo Diversidade.mp4', '2026-02-12', 'vídeo'),
   app: fonte('3º DIA', '04. Exposição Dialogada - Aplicativo do CadÚnico e o Portal de Gestão do Cadastro Único.pptx', '2026-05-25', 'apresentação'),
   videoCarteira: fonte('3º DIA', '05. Apresentação do vídeo da Carteira da Pessoa Idosa.mp4', '2026-02-12', 'vídeo'),
-  carteira: fonte('3º DIA', '06. Carteira da Pessoa Idosa - Atualizado.pptx', '2026-06-25', 'apresentação'),
-  bpc: fonte('3º DIA', '07. BPC - Atualizado.pptx', '2026-07-14', 'apresentação'),
+  carteira: fonte('Acervo de Materiais Desatualizados', '06. Carteira da Pessoa Idosa - Atualizado.pptx', '2026-06-25', 'apresentação'),
+  bpc: fonte('Acervo de Materiais Desatualizados', '07. BPC - Atualizado.pptx', '2026-07-14', 'apresentação'),
   situacoes: fonte('3º DIA', 'Carteira da pessoa idosa e BPC.docx', '2025-10-01', 'situações para consulta'),
   exercicioAlunos: fonte('3º DIA', 'EXERCICIO CARTEIRA DA PESSOA IDOSA E BPC - ALUNOS.odt', '2025-10-01', 'versão do aluno'),
   exercicioGabarito: fonte('3º DIA', 'EXERCICIO CARTEIRA DA PESSOA IDOSA E BPC - COM GABARITO.odt', '2025-10-01', 'gabarito'),
@@ -46,11 +53,11 @@ export const ARQUIVOS = {
   gasDoPovo: fonte('4º DIA', '19092026_Capacitacao_Central_121_Gas_do_Povo.pptx', '2026-11-23', 'capacitação do MDS para a Central 121'),
   cesta: fonte('4º DIA', 'Cesta de Benefício PBF.pdf', '2026-08-24', 'folha da dinâmica'),
   novaRegra: fonte('4º DIA', 'NOVA REGRA DE PROTEÇÃO.pdf', '2025-10-01', 'informativo'),
-  videoGasDiaADia: fonte('4º DIA', 'O Gás do Povo tem ajudado no dia a dia muitas famílias Governo do Brasil - Governo do Brasil (1080p, h264).mp4', '2026-11-23', 'vídeo'),
+  videoGasDiaADia: fonte('4º DIA', 'O Gás do Povo tem ajudado no dia a dia muitas famílias  Governo do Brasil - Governo do Brasil (1080p, h264).mp4', '2026-11-23', 'vídeo'),
   videoMdsResponde: fonte('4º DIA', 'Tem dúvida sobre o Gás do Povo Vem conferir! #MDSResponde - MDS (1080p, h264).mp4', '2026-11-23', 'vídeo'),
   videoRevendas: fonte('4º DIA', 'Gás do Povo vendedores relatam aumento no movimento das revendas credenciadas - MDS (1080p, h264).mp4', '2026-11-23', 'vídeo'),
-  videoMeuSocial: fonte('4º DIA', 'BOLSA FAMÍLIA APLICATIVO MEU SOCIAL GÁS DO POVO COMO CONSULTAR O VALE GÁS DO POVO - VOCÊ ANTENADO NEWS (720p, h264, youtube) (1).mp4', '2026-08-24', 'vídeo'),
-  videoSbt: fonte('4º DIA', 'Gás do Povo novo programa federal amplia benefício e facilita acesso ao botijão #SBTBrasil - SBT News (1080p, h264, youtube).mp4', '2026-08-24', 'vídeo'),
+  videoMeuSocial: fonte('4º DIA', 'BOLSA FAMÍLIA  APLICATIVO MEU SOCIAL GÁS DO POVO COMO CONSULTAR O VALE GÁS DO POVO - VOCÊ ANTENADO NEWS (720p, h264, youtube) (1).mp4', '2026-08-24', 'vídeo'),
+  videoSbt: fonte('4º DIA', 'Gás do Povo novo programa federal amplia benefício e facilita acesso ao botijão  #SBTBrasil - SBT News (1080p, h264, youtube).mp4', '2026-08-24', 'vídeo'),
   videoCanalGov: fonte('4º DIA', 'Gás do povo foi ampliado até 2031 - CanalGov (1080p, h264).mp4', '2026-11-23', 'vídeo'),
   videoCanalDoGas: fonte('4º DIA', 'The Gás l Ó U Gás - Canal do Gás (1080p, h264, youtube).mp4', '2026-08-24', 'vídeo'),
   videoRecord: fonte('4º DIA', 'Gás do Povo Lula sanciona programa que deve favorecer 15 milhões de famílias - Jornal da Record (1080p, h264, youtube) (1).mp4', '2026-08-24', 'vídeo'),
@@ -99,6 +106,86 @@ export const ARQUIVOS = {
   cronograma: fonte('CRONOGRAMA ATIVIDADES TREINAMENTO', 'Cronograma Atividades Treinamento.xlsx', '2026-08-06', 'cronograma da turma'),
   termoSigilo: fonte('DOCUMENTOS', '[Modelo] Termo de Sigilo MDS.docx', '2026-05-21', 'modelo em branco'),
 }
+
+// Identificadores dos arquivos no SharePoint (lidos em 10/12/2026), para o player e o visualizador embutidos.
+const UIDS = {
+  roteiro: 'fa352ce7-d713-449f-90d2-8346d26dd237',
+  roteiroAnterior: '199a9872-b3e8-496c-83c9-b75b4ebbe62d',
+  sistemas: '413e4908-04c4-4b45-9949-d34c1a39cb9a',
+  sistemasPdf: '2c882df4-8af3-43ea-a5f5-0052422266d1',
+  reflexao: 'ead42440-c19b-4854-a5f1-23dbebcaf0c9',
+  reflexaoPdf: '51b1f35c-ffd5-4c39-a5dc-9d0255d86e9b',
+  snas: 'cad019ec-955e-4e2c-89fa-e270134c2aa1',
+  conceitos: '7be3cbe0-0e91-405a-b33f-96f6a778eef3',
+  videoCadunico: 'da26d116-8142-41cd-9dbc-6bd0981686a0',
+  sagicad: '26f934ce-4c32-4bf9-8861-519dd1b9ce6f',
+  videoDiversidade: '856790b1-e084-464f-b1ee-9264503246d8',
+  app: 'a0182a5b-f54a-4f2e-ac57-60bb4a1e006f',
+  videoCarteira: 'c48c1d60-613a-4344-872b-962544df23c4',
+  carteira: '4b62b823-9969-4483-8f69-ac4b737cbe4e',
+  bpc: '4119f739-eecc-4a49-9b54-8e9750a1e98f',
+  situacoes: '912b5176-f7d9-4c26-a571-56d3b98371bb',
+  exercicioAlunos: '6ac192c7-a915-41fb-a6e9-41fe36004fb2',
+  exercicioGabarito: '3d932f5e-05db-4de0-a7df-fc6830eb1f99',
+  links: '437c246d-7e16-4438-bd14-b9f87115f550',
+  manualCadunico: '7aa3962c-065d-430c-9a65-e94c4f2164d8',
+  carta: 'c1c73cd7-4150-4252-a1d3-e1a90eebc133',
+  elogio: 'fbb62d9f-d453-45e3-b914-565f0456fdb5',
+  senarc: '7097e00e-a8c6-4bdb-91cc-421e59c85ccf',
+  senarcContinuacao: '9e414cef-c8dc-4eb3-8b86-11509cfb1b12',
+  sinapse: 'a110aaf7-e819-45cd-b338-16c64f7e9c4b',
+  gasDoPovo: '99c8f383-8f74-49c4-9789-c08e9399bca4',
+  cesta: '1a63d7ae-e520-467f-9510-ce8a3497c6d8',
+  novaRegra: '3a00c6c7-2c1f-4366-893f-b16e76cea612',
+  videoGasDiaADia: 'b026ad0f-c075-4c8e-afd1-12d954cbd816',
+  videoMdsResponde: '3bac6df9-0a7f-4259-88fc-1737fe1a1820',
+  videoRevendas: 'd00bc79f-08e1-4afd-b671-1c68cb9b0094',
+  videoMeuSocial: '971052fe-e881-4905-a51c-345b7089dcfc',
+  videoSbt: '5b60eeae-19c4-494c-8f6a-53056d5ff1e9',
+  videoCanalGov: '814b5787-9bae-4d80-a5b0-66c6cf2f7b82',
+  videoCanalDoGas: '04e63b71-8b69-43c6-86b6-dbc94f814f6b',
+  videoRecord: '9b28550b-3c26-41ae-bb1a-f90d9e9620b5',
+  informe70: '57ed37d6-fb3d-47ea-8667-2de049f7bf0c',
+  senarc5: '804691f6-c19a-4e7a-8f87-7f717df04eb3',
+  sibec: 'e396775d-0b6e-44d8-bdbd-f277d4fc4f37',
+  calendarioAlunos: '3a75ea9b-45c3-4589-91fd-6b8169ca2edd',
+  calendarioGabarito: 'e9a2387a-bcbf-4e22-9c12-ec11b8a12215',
+  ordem: '9d31d5ff-3156-44c7-afcf-c894c263e135',
+  revisao6: 'e59b4a90-9821-44d3-a790-360b34774c82',
+  provaTeorica: '4160cee0-28a6-4117-945d-bf35c141662e',
+  revisao7: 'f7064db5-cbac-4c96-be03-8ec09bb991b2',
+  revisaoGabarito: 'e4a5076a-e608-4abd-9b17-ae4c64350286',
+  provaPraticaPdf: 'f0828322-879a-45df-8cd2-12b31d9ebc06',
+  capacitacaoContinuada: '13b151fa-a6fd-422e-a965-1c5b5b6916ba',
+  videoEmpatia: '4716c100-5fb9-4391-b577-e7fcd5bfa7bd',
+  provaPratica: 'd865791c-8daa-47c7-a055-1848bbd237a4',
+  caderno: '427a7e04-d512-4878-90dc-4e41fa0f1ed9',
+  severinas: '46bd9de1-bae4-4983-ad1d-227f72f2df96',
+  contratoAtalho: '22bd3bf1-196f-44c1-aed0-53009f23c343',
+  eixos: 'b118ebe3-aa70-4177-aa6f-58438e369f26',
+  roteiroPadrao: '2eb071d7-cd5a-4312-a32e-5afb49bead3e',
+  qualidadePcd: '2b2314ba-d889-4c44-a989-8bbb71509fc7',
+  ouvidoriaPcd: '4791c8fe-283e-413d-b541-acd945fdaddf',
+  videoQualidade: '92bcc42c-48b3-4b4a-8cf7-b25d39dd2894',
+  scriptWhatsapp: '74d2e5c6-a354-4694-b4ac-fdaba3ceb52b',
+  contrato: 'af45b5f3-d100-4218-b1b4-52c897c63b37',
+  contratoAnterior: '11caa535-ea9c-4601-924f-7d93c478363a',
+  ouvidoria: 'c3707dad-6890-40e0-9fa4-15e4fc736767',
+  ouvidoriaCopia: '50296dff-6eea-478f-81d8-9539cfad3fee',
+  ouvidoria1610: '644649f6-ce23-40bd-94d0-0ca4aaaa3c2f',
+  qualidade: 'f4e51a79-8722-4b61-bde6-004efd0a4ac3',
+  cronograma: 'f3397a39-bd60-4439-a8a3-c6c83c2b4e51',
+  termoSigilo: '34b68a50-5682-4fc9-9fb4-03bc1ff7ae66',
+  sistemasAtual: 'b535a533-2b88-41c9-a369-12439b08a256',
+  snasAtual: '6df15c07-3aeb-4e50-8276-149930b76065',
+  sagicadAtual: 'e24cc531-48b3-4175-b009-a6b611ade719',
+  carteiraAtual: '4f26e37d-c2d2-4c7e-b0ca-77a3bc526f15',
+  bpcAtual: 'f93b5b6b-bd0e-4135-8523-70473242f8b3',
+}
+for (const [k, f] of Object.entries(ARQUIVOS)) {
+  f.uid = UIDS[k]
+  if (f.uid) f.embed = `${EMBED}${f.uid}`
+}
 const A = ARQUIVOS
 
 const PUB = 'Novos operadores'
@@ -106,8 +193,8 @@ const EQ = 'Equipe de Treinamento'
 const video = (arquivo, tamanho, apoio) => ({
   tipo: 'video',
   externo: {
-    arquivo: arquivo.arquivo, tamanho, url: arquivo.link, onde: 'No SharePoint', rotulo: 'Assistir no SharePoint',
-    aviso: 'O vídeo original fica na pasta da Equipe de Treinamento no SharePoint e abre com o login da Central IT.',
+    arquivo: arquivo.arquivo, tamanho, url: arquivo.link, embed: arquivo.embed, onde: 'Player do SharePoint', rotulo: 'Abrir no SharePoint',
+    aviso: 'O vídeo toca aqui com o player do SharePoint da Equipe de Treinamento, com o login da Central IT.',
   },
   apoio,
 })
@@ -562,7 +649,7 @@ const CONTEUDOS = [
     categoria: 'ambientacao', tema: 'Sistemas', celula: 'Generalista (telefone)', formato: 'Apresentação',
     publico: PUB, versao: '2026.11', atualizadoEm: '2026-11-16', responsavel: EQ, duracao: '60 min',
     palavrasChave: ['Xcally', 'pausas', 'transferência', 'ramal', 'CYF', 'SIBEC', 'CitSmart', 'Portal do Cadastro Único', 'Phonebar'],
-    fontes: [A.sistemas, A.sistemasPdf],
+    fontes: [A.sistemasAtual, A.sistemas, A.sistemasPdf],
     recurso: {
       tipo: 'apresentacao',
       slides: [
@@ -648,7 +735,7 @@ const CONTEUDOS = [
     categoria: 'ambientacao', tema: 'Assistência Social (SUAS)', celula: 'Todas as células', formato: 'Apresentação',
     publico: PUB, versao: '2026.05', atualizadoEm: '2026-05-22', responsavel: 'SNAS · Equipe de Treinamento', duracao: '90 min',
     palavrasChave: ['SUAS', 'SNAS', 'LOAS', 'CRAS', 'CREAS', 'Centro POP', 'Centro-Dia', 'acolhimento', 'proteção social básica', 'proteção social especial', 'governança', 'CNAS'],
-    fontes: [A.snas],
+    fontes: [A.snasAtual, A.snas],
     recurso: {
       tipo: 'apresentacao',
       slides: [
@@ -681,7 +768,7 @@ const CONTEUDOS = [
     categoria: 'quizzes', tema: 'Assistência Social (SUAS)', celula: 'Todas as células', formato: 'Jogo',
     publico: PUB, versao: '2026.05', atualizadoEm: '2026-05-22', responsavel: EQ, duracao: '30 min',
     palavrasChave: ['dinâmica', 'CRAS', 'CREAS', 'Centro POP', 'Centro-Dia', 'acolhimento', 'situações'],
-    fontes: [A.snas],
+    fontes: [A.snasAtual, A.snas],
     recurso: { tipo: 'atividade', atividadeId: 'd2-jogo-equipamentos' },
   },
   {
@@ -737,7 +824,7 @@ const CONTEUDOS = [
     categoria: 'ambientacao', tema: 'Cadastro Único', celula: 'Todas as células', formato: 'Apresentação',
     publico: PUB, versao: '2026.11', atualizadoEm: '2026-11-18', responsavel: 'SAGICAD · Equipe de Treinamento', duracao: '120 min',
     palavrasChave: ['Cadastro Único', 'CadÚnico', 'SAGICAD', 'renda per capita', 'responsável familiar', 'representante legal', 'família unipessoal', 'documentos', 'NIS', 'CNIS', 'revisão cadastral', 'averiguação cadastral', 'exclusão', 'GPTE', 'cadastramento diferenciado'],
-    fontes: [A.sagicad],
+    fontes: [A.sagicadAtual, A.sagicad],
     recurso: {
       tipo: 'apresentacao',
       slides: [
@@ -884,7 +971,7 @@ const CONTEUDOS = [
     categoria: 'ambientacao', tema: 'Carteira da Pessoa Idosa', celula: 'Todas as células', formato: 'Apresentação',
     publico: PUB, versao: '2026.06', atualizadoEm: '2026-06-25', responsavel: 'SNAS · Proteção Social Básica', duracao: '48 min',
     palavrasChave: ['Carteira da Pessoa Idosa', 'Carteira do Idoso', 'transporte interestadual', 'gratuidade', 'desconto de 50%', 'Bilhete de Viagem do Idoso', 'Declaração Provisória', 'ANTT', 'Estatuto do Idoso'],
-    fontes: [A.carteira],
+    fontes: [A.carteiraAtual, A.carteira],
     recurso: {
       tipo: 'apresentacao',
       slides: [
@@ -914,7 +1001,7 @@ const CONTEUDOS = [
     categoria: 'ambientacao', tema: 'BPC', celula: 'Todas as células', formato: 'Apresentação',
     publico: PUB, versao: '2026.07', atualizadoEm: '2026-07-14', responsavel: EQ, duracao: '30 min',
     palavrasChave: ['BPC', 'Benefício de Prestação Continuada', 'LOAS', 'pessoa idosa', 'pessoa com deficiência', 'renda per capita', '1/4 do salário mínimo', 'Meu INSS', 'avaliação biopsicossocial'],
-    fontes: [A.bpc],
+    fontes: [A.bpcAtual, A.bpc],
     recurso: {
       tipo: 'apresentacao',
       slides: [

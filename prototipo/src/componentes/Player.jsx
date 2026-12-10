@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icone from './Icone.jsx'
+import { Embutido } from './Original.jsx'
 import { useApp } from '../estado.jsx'
 import { formatarTempo } from '../logica.js'
 
@@ -107,13 +108,15 @@ function Cena({ visual, p }) {
 }
 
 // Vídeo original hospedado fora do protótipo (arquivo grande demais para embutir).
-// Mostra onde assistir, o roteiro de apoio e a marcação de visto.
+// Com o identificador do SharePoint, toca aqui mesmo no player do SharePoint;
+// sem ele, mostra onde assistir. Sempre traz o roteiro de apoio e a marcação de visto.
 function VideoExterno({ c }) {
   const { progresso, marcarVisto, anunciar } = useApp()
   const x = c.recurso.externo
   const visto = progresso.vistos.includes(c.id)
   return (
     <div className="player-bloco">
+      {x.embed ? <Embutido fonte={{ embed: x.embed, link: x.url, arquivo: x.arquivo }} titulo={`Vídeo: ${c.titulo}`} /> : (
       <div className="video-externo">
         <span className="video-externo-icone" aria-hidden="true"><Icone nome="play" tamanho={34} /></span>
         <div>
@@ -124,6 +127,7 @@ function VideoExterno({ c }) {
           </a>
         </div>
       </div>
+      )}
       <div className="player-rodape">
         <button type="button" className={`btn ${visto ? 'btn-ok' : 'btn-sec'}`} aria-pressed={visto}
           onClick={() => { marcarVisto(c.id, !visto); anunciar(visto ? 'Marcação de visto removida.' : 'Vídeo marcado como visto.') }}>

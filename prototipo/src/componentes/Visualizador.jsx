@@ -4,6 +4,10 @@ import { FAQS } from '../dados.js'
 import { useApp } from '../estado.jsx'
 import Player from './Player.jsx'
 import Atividade from './Atividades.jsx'
+import { OriginalOuTexto } from './Original.jsx'
+import { formatarData } from '../logica.js'
+import logoApresentacao from '../midia/apresentacao-logo.png'
+import liaApresentacao from '../midia/lia.webp'
 
 function Blocos({ blocos }) {
   return blocos.map((b, i) => {
@@ -92,22 +96,60 @@ function VisualizadorPdf({ recurso, c }) {
   )
 }
 
-function Apresentacao({ recurso, c }) {
+// Slides no layout do modelo padrão de apresentação do ConectaTreina (capa + slides de conteúdo).
+export function SlideModelo({ s, numero, capa }) {
+  if (capa) return (
+    <div className="sm sm-capa">
+      <span className="sm-faixa" aria-hidden="true" />
+      <div className="sm-capa-cartao">
+        <div className="sm-capa-txt">
+          <p className="sm-capa-marca"><img src={logoApresentacao} alt="" /> <span>Conecta<b>Treina</b></span></p>
+          <h2>{capa.titulo}</h2>
+          {capa.linhas.map((l) => <p key={l} className="sm-capa-linha">{l}</p>)}
+        </div>
+        <img className="sm-capa-lia" src={liaApresentacao} alt="" />
+      </div>
+      <p className="sm-capa-pe">Trilha de Aprendizagem  •  Conect Treina</p>
+    </div>
+  )
+  const longo = s.pontos.join('').length > 420 || s.pontos.length > 7
+  return (
+    <div className={`sm sm-conteudo${longo ? ' sm-longo' : ''}`}>
+      <span className="sm-faixa" aria-hidden="true" />
+      <span className="sm-lateral" aria-hidden="true" />
+      <div className="sm-cab"><span className="sm-selo">Conect Treina</span><img className="sm-logo" src={logoApresentacao} alt="" /></div>
+      <h2 className="sm-titulo">{s.titulo}</h2>
+      <div className="sm-corpo">
+        <div className="sm-cartao">{s.pontos.length > 0 ? <ul>{s.pontos.map((p) => <li key={p}>{p}</li>)}</ul> : <p className="sm-vazio">Slide sem tópicos.</p>}</div>
+        <div className="sm-midia">
+          {s.imagem?.url ? <img src={s.imagem.url} alt={s.imagem.descricao ?? ''} />
+            : typeof s.imagem === 'string' ? <p className="sm-midia-nota"><Icone nome="info" tamanho={16} /><span><strong>No slide original:</strong> {s.imagem}</span></p>
+              : <img className="sm-midia-lia" src={liaApresentacao} alt="" />}
+        </div>
+      </div>
+      <span className="sm-num">{numero}</span>
+    </div>
+  )
+}
+
+export function capaDoConteudo(c) {
+  const r = c.recurso
+  if (r.capa) return { titulo: c.titulo, linhas: [`Instrutor: ${r.capa.instrutor || '______'}  |  Data: ${r.capa.data ? formatarData(r.capa.data) : '______'}`, 'Biblioteca Digital de Aprendizagem'] }
+  return { titulo: c.titulo, linhas: [`${c.responsavel} · Versão ${c.versao}`, 'Biblioteca Digital de Aprendizagem'] }
+}
+
+export function Apresentacao({ recurso, c }) {
   const [i, setI] = useState(0)
-  const total = recurso.slides.length
-  const s = recurso.slides[i]
+  const total = recurso.slides.length + 1
+  const titulos = ['Capa', ...recurso.slides.map((x) => x.titulo)]
   const tecla = (e) => {
     if (e.key === 'ArrowRight' && i < total - 1) { e.preventDefault(); setI(i + 1) }
     if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); setI(i - 1) }
   }
   return (
     <div className="slides" role="region" aria-roledescription="apresentação" aria-label={c.titulo} tabIndex={0} onKeyDown={tecla}>
-      <div className={`slide${s.pontos.join('').length > 420 || s.pontos.length > 7 ? ' slide-longo' : ''}`} aria-live="polite">
-        <span className="slide-num">{i + 1}/{total}</span>
-        <h2>{s.titulo}</h2>
-        {s.pontos.length > 0 && <ul>{s.pontos.map((p) => <li key={p}>{p}</li>)}</ul>}
-        {s.imagem && <p className="slide-imagem"><Icone nome="info" tamanho={16} /><span><strong>No slide original:</strong> {s.imagem}</span></p>}
-        <span className="slide-marca" aria-hidden="true" />
+      <div aria-live="polite">
+        {i === 0 ? <SlideModelo capa={capaDoConteudo(c)} /> : <SlideModelo s={recurso.slides[i - 1]} numero={i + 1} />}
       </div>
       <div className="slides-ctrl">
         <button type="button" className="btn btn-sec" onClick={() => setI(i - 1)} disabled={i === 0}><Icone nome="esquerda" /> Anterior</button>
@@ -115,11 +157,12 @@ function Apresentacao({ recurso, c }) {
         <button type="button" className="btn btn-sec" onClick={() => setI(i + 1)} disabled={i === total - 1}>Próximo <Icone nome="direita" /></button>
       </div>
       <ol className="slides-mini" aria-label="Ir para o slide">
-        {recurso.slides.map((x, n) => (
-          <li key={`${n}-${x.titulo}`}><button type="button" aria-current={n === i ? 'true' : undefined} onClick={() => setI(n)}>
-            <span className="sr-only">Slide {n + 1}: </span>{x.titulo}</button></li>
+        {titulos.map((t, n) => (
+          <li key={`${n}-${t}`}><button type="button" aria-current={n === i ? 'true' : undefined} onClick={() => setI(n)}>
+            <span className="sr-only">Slide {n + 1}: </span>{t}</button></li>
         ))}
       </ol>
+      {recurso.rodape && <p className="nota slides-nota"><Icone nome="info" tamanho={18} /><span>{recurso.rodape}</span></p>}
     </div>
   )
 }
@@ -176,9 +219,9 @@ function Indisponivel({ recurso, c }) {
 
 export default function Visualizador({ c }) {
   const r = c.recurso
-  if (r.tipo === 'documento') return <Documento recurso={r} />
-  if (r.tipo === 'pdf') return <VisualizadorPdf recurso={r} c={c} />
-  if (r.tipo === 'apresentacao') return <Apresentacao recurso={r} c={c} />
+  if (r.tipo === 'documento') return <OriginalOuTexto c={c}><Documento recurso={r} /></OriginalOuTexto>
+  if (r.tipo === 'pdf') return <OriginalOuTexto c={c}><VisualizadorPdf recurso={r} c={c} /></OriginalOuTexto>
+  if (r.tipo === 'apresentacao') return <OriginalOuTexto c={c}><Apresentacao recurso={r} c={c} /></OriginalOuTexto>
   if (r.tipo === 'faq') return <ListaFaq ids={r.faqIds} />
   if (r.tipo === 'video') return <Player c={c} />
   if (r.tipo === 'atividade') return <Atividade id={r.atividadeId} />

@@ -13,6 +13,7 @@ const ids = new Set(CONTEUDOS.map((c) => c.id))
 const CAMPOS = ['id', 'titulo', 'descricao', 'categoria', 'tema', 'celula', 'formato', 'publico', 'versao', 'atualizadoEm', 'responsavel', 'recurso']
 
 // Os arquivos das pastas, como estavam no SharePoint em 09/12/2026 (1º dia: 10/12/2026).
+// Três vídeos do 4º dia têm dois espaços seguidos no nome real.
 // O 1º dia só tem pasta na turma PCD; as versões novas estão no Acervo.
 const PASTA_DIA_1_PCD = [
   'Severinas.mp4',
@@ -61,14 +62,14 @@ const PASTA_DIA_4 = [
   '04. SENARC - Continuação.pptx',
   '05. SINAPSE.pptx',
   '19092026_Capacitacao_Central_121_Gas_do_Povo.pptx',
-  'BOLSA FAMÍLIA APLICATIVO MEU SOCIAL GÁS DO POVO COMO CONSULTAR O VALE GÁS DO POVO - VOCÊ ANTENADO NEWS (720p, h264, youtube) (1).mp4',
+  'BOLSA FAMÍLIA  APLICATIVO MEU SOCIAL GÁS DO POVO COMO CONSULTAR O VALE GÁS DO POVO - VOCÊ ANTENADO NEWS (720p, h264, youtube) (1).mp4',
   'Cesta de Benefício PBF.pdf',
   'Gás do Povo Lula sanciona programa que deve favorecer 15 milhões de famílias - Jornal da Record (1080p, h264, youtube) (1).mp4',
-  'Gás do Povo novo programa federal amplia benefício e facilita acesso ao botijão #SBTBrasil - SBT News (1080p, h264, youtube).mp4',
+  'Gás do Povo novo programa federal amplia benefício e facilita acesso ao botijão  #SBTBrasil - SBT News (1080p, h264, youtube).mp4',
   'Gás do Povo vendedores relatam aumento no movimento das revendas credenciadas - MDS (1080p, h264).mp4',
   'Gás do povo foi ampliado até 2031 - CanalGov (1080p, h264).mp4',
   'NOVA REGRA DE PROTEÇÃO.pdf',
-  'O Gás do Povo tem ajudado no dia a dia muitas famílias Governo do Brasil - Governo do Brasil (1080p, h264).mp4',
+  'O Gás do Povo tem ajudado no dia a dia muitas famílias  Governo do Brasil - Governo do Brasil (1080p, h264).mp4',
   'Tem dúvida sobre o Gás do Povo Vem conferir! #MDSResponde - MDS (1080p, h264).mp4',
   'The Gás l Ó U Gás - Canal do Gás (1080p, h264, youtube).mp4',
 ]
@@ -112,8 +113,12 @@ ok('todos os 46 arquivos do 2º ao 7º dia e os 16 do 1º dia estão em algum co
   assert.ok(usados.has('DOCUMENTOS/[Modelo] Termo de Sigilo MDS.docx'))
   // modelos preenchidos (FICUS, termo com nome) têm dados pessoais e ficam de fora
   assert.ok(![...usados].some((u) => /FICUS|Preenchimento/i.test(u)), 'arquivo com dados pessoais')
-  for (const a of PASTA_DIA_2) assert.ok(usados.has(`2º DIA/${a}`), a)
-  for (const a of PASTA_DIA_3) assert.ok(usados.has(`3º DIA/${a}`), a)
+  // Em 10/12/2026 a Equipe de Treinamento moveu 8 desses arquivos para o Acervo e publicou versões novas.
+  const ACERVO = 'Acervo de Materiais Desatualizados'
+  for (const a of PASTA_DIA_2) assert.ok(usados.has(`2º DIA/${a}`) || usados.has(`${ACERVO}/${a}`), a)
+  for (const a of PASTA_DIA_3) assert.ok(usados.has(`3º DIA/${a}`) || usados.has(`${ACERVO}/${a}`), a)
+  for (const a of ['02. Exposicao dialogada sobre os sistemas - Atualizado.pptx', '04. SNAS - Atualizado 4.pptx']) assert.ok(usados.has(`2º DIA/${a}`), a)
+  for (const a of ['02. SAGICAD - Atualizado 3.pptx', '06. Carteira da Pessoa Idosa - Atualizado 3.pptx', '07. BPC - Atualizado 3 (1).pptx']) assert.ok(usados.has(`3º DIA/${a}`), a)
   for (const a of PASTA_DIA_4) assert.ok(usados.has(`4º DIA/${a}`), a)
   for (const a of PASTA_DIA_5) assert.ok(usados.has(`5º DIA/${a}`), a)
   for (const a of PASTA_DIA_6) assert.ok(usados.has(`6º DIA/${a}`), a)
@@ -126,8 +131,16 @@ ok('todos os 46 arquivos do 2º ao 7º dia e os 16 do 1º dia estão em algum co
   assert.ok(usados.has(`RESUMO E LINKS/${ARQUIVOS.links.arquivo}`))
   assert.ok(usados.has(`RESUMO E LINKS/${ARQUIVOS.manualCadunico.arquivo}`))
   assert.ok(usados.has(`ORDEM CRONOLÓGICA ATENDIMENTO/${ARQUIVOS.ordem.arquivo}`))
-  assert.equal(Object.keys(ARQUIVOS).length, 67)
+  assert.equal(Object.keys(ARQUIVOS).length, 72)
   for (const f of Object.values(ARQUIVOS)) assert.ok(usados.has(`${f.pasta}/${f.arquivo}`), `sem uso: ${f.arquivo}`)
+})
+ok('todo arquivo de origem tem o identificador do SharePoint para abrir embutido', () => {
+  for (const f of Object.values(ARQUIVOS)) {
+    assert.match(f.uid ?? '', /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, f.arquivo)
+    assert.ok(f.embed.endsWith(f.uid))
+  }
+  assert.equal(new Set(Object.values(ARQUIVOS).map((f) => f.uid)).size, Object.keys(ARQUIVOS).length)
+  for (const c of INTERNO.conteudos.filter((x) => x.recurso.tipo === 'video')) assert.ok(c.recurso.externo.embed, c.id)
 })
 ok('cada conteúdo interno aponta para seus arquivos de origem com link do SharePoint', () => {
   for (const c of INTERNO.conteudos) {
